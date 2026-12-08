@@ -6,12 +6,7 @@ import { PROJECTS } from "../data/projects";
 
 const CATEGORIES = [
   "All",
-  "Full-Stack Web Application",
-  "Custom Management System",
-  "Web Platform",
-  "API Application",
-  "Backend & Data System",
-  "Personal Brand",
+  ...new Set(PROJECTS.map((project) => project.category)),
 ];
 
 export default function Projects() {
@@ -24,43 +19,33 @@ export default function Projects() {
   const filtered =
     activeCategory === "All"
       ? PROJECTS
-      : PROJECTS.filter((p) => p.category === activeCategory);
+      : PROJECTS.filter((project) => project.category === activeCategory);
 
   return (
     <>
       <PageHeader
-        eyebrow="Portfolio Work"
-        title="Projects &"
-        italicAccent="Case Studies"
-        description="Selected software projects, from full-stack applications to backend systems."
+        eyebrow="Selected work / Case studies"
+        title="A closer look at"
+        italicAccent="what I build"
+        description="A working collection of personal, academic, and demonstration projects—each shaped around a concrete problem and a practical solution."
       />
-
-      <section className="bg-[#FAFAF8] py-10 sm:py-16 lg:py-20">
-        <div className="mx-auto max-w-7xl px-6">
-          {/* Category Filter */}
-          <div className="-mx-4 mb-6 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:flex-wrap sm:px-0">
+      <section className="page-content">
+        <div className="page-inner">
+          <div className="project-filter" aria-label="Filter projects">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`min-h-10 shrink-0 rounded-lg border px-4 py-2 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#635bff] ${
-                  activeCategory === category
-                    ? "border-blue-600 bg-blue-600 text-white"
-                    : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"
-                }`}
+                className={`filter-chip${activeCategory === category ? " is-active" : ""}`}
+                aria-pressed={activeCategory === category}
               >
                 {category}
-                {category === "All" && (
-                  <span className="ml-1.5 text-[10px] opacity-70">
-                    {PROJECTS.length}
-                  </span>
-                )}
+                {category === "All" && ` · ${PROJECTS.length}`}
               </button>
             ))}
           </div>
-
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="project-listing-grid">
             {filtered.map((project, index) => (
               <ProjectCard
                 key={project.slug}
@@ -71,7 +56,6 @@ export default function Projects() {
           </div>
         </div>
       </section>
-
       <CTASection />
     </>
   );

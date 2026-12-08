@@ -33,30 +33,25 @@ export default function CreativeWork() {
   return (
     <>
       <PageHeader
-        eyebrow="Creative Work"
-        title="Graphic Design &"
-        italicAccent="Visual Communication"
-        description="Separate from my primary software engineering work, I also have a background in graphic design and visual branding."
+        eyebrow="Creative work / Visual communication"
+        title="A different kind"
+        italicAccent="of problem solving"
+        description="Separate from my primary software engineering work, I also explore visual identity, social content, and communication through graphic design."
       />
-
-      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-6 md:grid-cols-2">
-            {CREATIVE_AREAS.map((area) => (
-              <div
-                key={area.title}
-                className="rounded-2xl border border-gray-200 bg-[#FAFAF8] p-7 transition-all duration-300 hover:border-blue-300 hover:bg-white hover:shadow-md"
-              >
-                <h2 className="text-xl font-bold text-gray-900">{area.title}</h2>
-                <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-                  {area.description}
-                </p>
+      <section className="page-content">
+        <div className="page-inner creative-grid">
+          {CREATIVE_AREAS.map((area, index) => (
+            <article key={area.title} className="creative-panel">
+              <span className="creative-index">0{index + 1}</span>
+              <span className="creative-panel-label">Visual practice</span>
+              <div>
+                <h2>{area.title}</h2>
+                <p>{area.description}</p>
               </div>
-            ))}
-          </div>
+            </article>
+          ))}
         </div>
       </section>
-
       <CTASection />
     </>
   );

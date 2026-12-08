@@ -110,11 +110,10 @@ export default function Contact() {
         description="Whether you need a custom business application, a management system, or a modern website, let's discuss your requirements and explore the right solution."
       />
 
-      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 lg:grid-cols-12">
+      <section className="page-content">
+        <div className="page-inner contact-layout">
             {/* Direct Channels */}
-            <div className="space-y-4 lg:col-span-5">
+            <div className="contact-aside">
               <h2 className="text-xl font-bold text-gray-900">
                 Direct Contact Channels
               </h2>
@@ -122,10 +121,9 @@ export default function Contact() {
                 Prefer to reach out directly? Use any of the channels below.
               </p>
 
-              <div className="pt-2 space-y-4">
+              <div className="contact-channels">
                 <a
                   href="mailto:muhadismgl.tech@gmail.com"
-                  className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
                 >
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -142,7 +140,6 @@ export default function Contact() {
                   href="https://github.com/TechOraStudio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
                 >
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -159,7 +156,6 @@ export default function Contact() {
                   href="https://linkedin.com/in/techOrastudio"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
                 >
                   <div>
                     <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
@@ -175,10 +171,10 @@ export default function Contact() {
             </div>
 
             {/* Inquiry Form */}
-            <div className="lg:col-span-7">
+            <div>
               <form
                 onSubmit={handleSubmit}
-                className="rounded-2xl border border-gray-200 bg-[#FAFAF8] p-6 shadow-sm sm:p-8"
+                className="contact-form"
                 noValidate
               >
                 <input
@@ -192,11 +188,10 @@ export default function Contact() {
                   aria-hidden="true"
                 />
 
-                <div className="grid gap-5 sm:grid-cols-2">
-                  <div>
+                <div className="form-grid">
+                  <div className="form-field">
                     <label
                       htmlFor="name"
-                      className="mb-1.5 block text-sm font-semibold text-gray-800"
                     >
                       Your Name <span className="text-blue-600">*</span>
                     </label>
@@ -208,14 +203,12 @@ export default function Contact() {
                       value={formData.name}
                       onChange={handleChange}
                       placeholder="Muhammad Ali"
-                      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                     />
                   </div>
 
-                  <div>
+                  <div className="form-field">
                     <label
                       htmlFor="email"
-                      className="mb-1.5 block text-sm font-semibold text-gray-800"
                     >
                       Email Address <span className="text-blue-600">*</span>
                     </label>
@@ -227,16 +220,14 @@ export default function Contact() {
                       value={formData.email}
                       onChange={handleChange}
                       placeholder="you@company.com"
-                      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                     />
                   </div>
                 </div>
 
-                <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                  <div>
+                <div className="form-grid">
+                  <div className="form-field">
                     <label
                       htmlFor="projectType"
-                      className="mb-1.5 block text-sm font-semibold text-gray-800"
                     >
                       Project Type
                     </label>
@@ -245,7 +236,6 @@ export default function Contact() {
                       name="projectType"
                       value={formData.projectType}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                     >
                       <option value="Custom Software Development">
                         Custom Software Development
@@ -263,10 +253,9 @@ export default function Contact() {
                     </select>
                   </div>
 
-                  <div>
+                  <div className="form-field">
                     <label
                       htmlFor="budget"
-                      className="mb-1.5 block text-sm font-semibold text-gray-800"
                     >
                       Budget Range{" "}
                       <span className="text-xs font-normal text-gray-500">
@@ -278,7 +267,6 @@ export default function Contact() {
                       name="budget"
                       value={formData.budget}
                       onChange={handleChange}
-                      className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                     >
                       <option value="">Prefer to discuss</option>
                       <option value="Under $500">Under $500</option>
@@ -289,10 +277,9 @@ export default function Contact() {
                   </div>
                 </div>
 
-                <div className="mt-5">
+                <div className="form-field">
                   <label
                     htmlFor="message"
-                    className="mb-1.5 block text-sm font-semibold text-gray-800"
                   >
                     Project Details <span className="text-blue-600">*</span>
                   </label>
@@ -304,7 +291,6 @@ export default function Contact() {
                     value={formData.message}
                     onChange={handleChange}
                     placeholder="Tell me about your goals, timeline, and what you'd like to build..."
-                    className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                   />
                 </div>
 
@@ -324,13 +310,12 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-6 w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+                  className="form-submit"
                 >
                   {isSubmitting ? "Sending Inquiry..." : "Send Project Inquiry →"}
                 </button>
               </form>
             </div>
-          </div>
         </div>
       </section>
     </>

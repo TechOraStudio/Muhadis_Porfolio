@@ -1,88 +1,55 @@
 import { Link } from "react-router-dom";
 
-export default function ProjectCard({ project, index }) {
+export default function ProjectCard({ project, index = 0 }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_12px_32px_-24px_rgba(24,24,27,.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8b5ff] hover:shadow-[0_24px_48px_-28px_rgba(99,91,255,.35)]">
+    <article className="project-card">
       <Link
         to={`/projects/${project.slug}`}
-        className="relative block h-44 w-full overflow-hidden border-b border-gray-100 bg-gray-100 sm:h-56"
+        className="project-card-visual"
+        aria-label={`View ${project.title} case study`}
       >
         {project.image ? (
-          <>
-            <img
-              src={project.image}
-              alt={`${project.title} preview`}
-              loading="lazy"
-              className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-gray-950/20 via-transparent to-transparent" />
-          </>
+          <img
+            src={project.image}
+            alt={`${project.title} project preview`}
+            loading="lazy"
+          />
         ) : (
-          <div className="bg-editorial-grid flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-50 via-white to-blue-50 p-5 text-center">
-            <span className="font-mono-code rounded-lg border border-blue-200/80 bg-white/90 px-3 py-1 text-xs font-semibold text-blue-600 shadow-sm">
-              0{index + 1}
-            </span>
-            <p className="mt-3 max-w-[18rem] text-lg font-bold text-gray-900">
-              {project.title}
-            </p>
-            <p className="mt-1 text-xs font-medium text-gray-500">{project.category}</p>
-          </div>
+          <span className="project-card-placeholder">
+            <span className="mono-label">Case study / 0{index + 1}</span>
+            <strong>{project.title}</strong>
+          </span>
         )}
-
-        <span className="absolute right-3 top-3 max-w-[calc(100%-1.5rem)] rounded-full border border-white/80 bg-white/95 px-3 py-1 text-[10px] font-bold leading-4 text-gray-800 shadow-sm backdrop-blur-sm sm:right-4 sm:top-4 sm:text-[11px]">
-          {project.status}
-        </span>
+        <span className="project-status">{project.status}</span>
       </Link>
 
-      <div className="flex flex-1 flex-col justify-between p-4 sm:p-6">
-        <div>
-          <p className="break-words font-mono-code text-[10px] font-semibold uppercase leading-relaxed tracking-[0.08em] text-blue-600 sm:text-xs">
-            {project.category} · {project.projectType}
-          </p>
-          <h3 className="mt-2 text-xl font-bold leading-tight text-gray-900 sm:text-2xl">
-            <Link
-              to={`/projects/${project.slug}`}
-              className="transition-colors hover:text-blue-600"
-            >
-              {project.title}
-            </Link>
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-gray-600">
-            {project.shortIntro}
-          </p>
-
-          <div className="mt-5 flex flex-wrap gap-1.5">
-            {project.technologies.slice(0, 4).map((tech) => (
-              <span
-                key={tech}
-                className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-semibold text-gray-700"
-              >
-                {tech}
-              </span>
-            ))}
-            {project.technologies.length > 4 && (
-              <span className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-[11px] font-semibold text-gray-500">
-                +{project.technologies.length - 4}
-              </span>
-            )}
-          </div>
+      <div className="project-card-body">
+        <span className="project-card-meta">
+          {project.category} · {project.projectType}
+        </span>
+        <h3>
+          <Link to={`/projects/${project.slug}`}>{project.title}</Link>
+        </h3>
+        <p>{project.shortIntro}</p>
+        <div className="project-card-tech">
+          {project.technologies.slice(0, 4).map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+          {project.technologies.length > 4 && (
+            <span>+{project.technologies.length - 4}</span>
+          )}
         </div>
-
-        <div className="mt-6 flex flex-col gap-3 border-t border-gray-100 pt-5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-          <Link
-            to={`/projects/${project.slug}`}
-            className="inline-flex min-h-11 items-center gap-2 rounded-lg text-sm font-bold text-blue-600 transition-colors hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
-          >
-            View Case Study <span aria-hidden="true">→</span>
+        <div className="project-card-actions">
+          <Link to={`/projects/${project.slug}`}>
+            View case study <span aria-hidden="true">↗</span>
           </Link>
-
-          <div className="flex items-center gap-2 sm:ml-auto">
+          <div className="flex items-center gap-3">
             {project.github && (
               <a
                 href={project.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-9 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50"
+                aria-label={`${project.title} on GitHub`}
               >
                 GitHub ↗
               </a>
@@ -92,7 +59,7 @@ export default function ProjectCard({ project, index }) {
                 href={project.live}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-9 rounded-lg bg-gray-900 px-3 py-2 text-xs font-bold text-white transition-colors hover:bg-blue-600"
+                aria-label={`Open ${project.title} live demo`}
               >
                 Live ↗
               </a>

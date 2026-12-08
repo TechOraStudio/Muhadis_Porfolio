@@ -51,37 +51,21 @@ export default function Journey() {
         description="A transparent timeline distinguishing organizational responsibilities, virtual internship training, formal education, and independent learning."
       />
 
-      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-6 space-y-6">
+      <section className="page-content">
+        <div className="journey-timeline">
           {JOURNEY_ITEMS.map((item) => (
-            <article
-              key={item.role}
-              className="rounded-2xl border border-gray-200 bg-[#FAFAF8] p-6 transition-all duration-300 hover:border-blue-300 hover:bg-white hover:shadow-md sm:p-8"
-            >
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <span className="font-mono-code text-xs font-semibold uppercase tracking-wider text-blue-600">
-                  {item.category}
-                </span>
-                <span className="text-xs font-medium text-gray-500">
-                  {item.organization}
-                </span>
+            <article key={item.role} className="journey-item">
+              <div className="journey-item-header">
+                <span>{item.category}</span>
+                <span>{item.organization}</span>
               </div>
 
-              <h2 className="mt-2 text-xl font-bold text-gray-900">
-                {item.role}
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-gray-600 sm:text-base">
-                {item.description}
-              </p>
+              <h2>{item.role}</h2>
+              <p>{item.description}</p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div className="journey-tags">
                 {item.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-lg border border-gray-200 bg-white px-2.5 py-1 text-xs font-medium text-gray-700"
-                  >
-                    {tag}
-                  </span>
+                  <span key={tag}>{tag}</span>
                 ))}
               </div>
             </article>
