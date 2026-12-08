@@ -57,8 +57,8 @@ export default function Navbar() {
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "border-b border-gray-200/80 bg-[#FAFAF8]/90 py-3 shadow-sm backdrop-blur-md"
-          : "bg-[#FAFAF8]/70 py-4 backdrop-blur-sm"
+          ? "border-b border-zinc-200/80 bg-white/90 py-3 shadow-[0_8px_30px_-18px_rgba(24,24,27,.35)] backdrop-blur-xl"
+          : "bg-[#FAFAF8]/80 py-4 backdrop-blur-xl"
       }`}
     >
       <nav
@@ -70,7 +70,7 @@ export default function Navbar() {
           to="/"
           className="group flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-900 font-mono-code text-xs font-semibold text-white transition-colors group-hover:bg-blue-600">
+          <span className="flex h-9 w-9 items-center justify-center rounded-[11px] bg-zinc-900 font-mono-code text-xs font-semibold text-white transition-colors group-hover:bg-[#635bff]">
             MM
           </span>
           <div className="min-w-0 leading-tight">

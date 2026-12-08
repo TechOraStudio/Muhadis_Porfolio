@@ -44,7 +44,7 @@ export default function Projects() {
                 key={category}
                 type="button"
                 onClick={() => setActiveCategory(category)}
-                className={`min-h-10 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 ${
+                className={`min-h-10 shrink-0 rounded-lg border px-4 py-2 text-xs font-bold transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-[#635bff] ${
                   activeCategory === category
                     ? "border-blue-600 bg-blue-600 text-white"
                     : "border-gray-200 bg-white text-gray-700 hover:border-gray-300 hover:bg-gray-50"

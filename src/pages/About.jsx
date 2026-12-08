@@ -34,7 +34,7 @@ export default function About() {
         description="Software Engineer focused on building custom software, business management systems, and modern web applications."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-white py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
             <div className="space-y-5 text-base leading-relaxed text-gray-600 sm:text-lg lg:col-span-7">

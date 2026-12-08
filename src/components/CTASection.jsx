@@ -7,15 +7,15 @@ export default function CTASection({
   to = "/contact",
 }) {
   return (
-    <section className="border-t border-gray-200/80 bg-white py-16 sm:py-20">
+    <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl border border-gray-200 bg-[#FAFAF8] p-6 sm:p-10 lg:flex-row lg:items-center lg:p-12">
-          <div className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-blue-100/70 blur-3xl" />
+        <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-900 p-6 sm:p-10 lg:flex-row lg:items-center lg:p-12">
+          <div className="pointer-events-none absolute -bottom-24 -right-20 h-64 w-64 rounded-full bg-[#635bff]/30 blur-3xl" />
           <div className="max-w-2xl">
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-900 sm:text-3xl">
+            <h2 className="relative text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
               {title}
             </h2>
-            <p className="mt-3 text-base text-gray-600">{description}</p>
+            <p className="relative mt-3 text-base text-zinc-300">{description}</p>
           </div>
 
           <Link

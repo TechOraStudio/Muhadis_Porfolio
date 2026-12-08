@@ -110,7 +110,7 @@ export default function Contact() {
         description="Whether you need a custom business application, a management system, or a modern website, let's discuss your requirements and explore the right solution."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-12 lg:grid-cols-12">
             {/* Direct Channels */}

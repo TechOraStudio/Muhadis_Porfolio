@@ -53,10 +53,10 @@ export default function Home() {
       {/* 1. Hero Section */}
       <section
         ref={heroRef}
-        className="relative overflow-hidden bg-[#FAFAF8] pt-28 pb-20 sm:pt-36 sm:pb-24"
+        className="relative overflow-hidden bg-[#FAFAF8] pt-24 pb-16 sm:pt-36 sm:pb-24"
       >
         <div className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-60" />
-        <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-blue-100/60 blur-3xl" />
+        <div className="pointer-events-none absolute -top-24 right-[-6rem] h-[420px] w-[420px] rounded-full bg-[#635bff]/10 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-6">
           <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -73,7 +73,7 @@ export default function Home() {
                 Muhammad Muhadis — Software Engineer
               </p>
 
-              <h1 className="hero-stagger mt-4 text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-gray-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
+              <h1 className="hero-stagger mt-4 max-w-4xl text-[2.35rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-gray-900 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]">
                 Your next big idea deserves more than just a website.{" "}
                 <span className="font-serif-display font-normal italic text-blue-600">
                   It deserves a powerful digital experience.
@@ -172,7 +172,7 @@ export default function Home() {
       </section>
 
       {/* 2. Services Preview */}
-      <section className="border-t border-gray-200/80 bg-white py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -200,7 +200,7 @@ export default function Home() {
       </section>
 
       {/* 3. Selected Projects Preview */}
-      <section className="border-t border-gray-200/80 bg-[#FAFAF8] py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -232,7 +232,7 @@ export default function Home() {
       </section>
 
       {/* 4. About & Skills Preview */}
-      <section className="border-t border-gray-200/80 bg-white py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-10 lg:grid-cols-12">
             {/* About Preview */}
@@ -303,7 +303,7 @@ export default function Home() {
       </section>
 
       {/* 5. Journey & Creative Work Preview */}
-      <section className="border-t border-gray-200/80 bg-[#FAFAF8] py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="rounded-2xl border border-gray-200 bg-white p-7 sm:p-8">
@@ -380,7 +380,7 @@ export default function Home() {
       </section>
 
       {/* 6. Certificates Preview */}
-      <section className="border-t border-gray-200/80 bg-white py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>

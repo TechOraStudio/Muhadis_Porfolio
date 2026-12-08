@@ -18,7 +18,7 @@ export default function Services() {
         description="I help businesses and individuals turn ideas into reliable, maintainable software—focusing on clarity, usability, and clean engineering."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-8 md:grid-cols-2">
             {SERVICES.map((service) => (

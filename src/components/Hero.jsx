@@ -40,13 +40,13 @@ export default function Hero() {
     <section
       id="home"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#FAFAF8] pt-28 pb-20 sm:pt-36 sm:pb-28"
+      className="relative overflow-hidden bg-[#FAFAF8] pt-24 pb-16 sm:pt-36 sm:pb-28"
     >
       {/* Subtle editorial dot-grid */}
       <div className="bg-editorial-grid pointer-events-none absolute inset-0 opacity-60" />
 
       {/* Soft blue ambient accent */}
-      <div className="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-blue-100/60 blur-3xl" />
+      <div className="pointer-events-none absolute -top-24 right-[-6rem] h-[420px] w-[420px] rounded-full bg-[#635bff]/10 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-6">
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -67,7 +67,7 @@ export default function Hero() {
             </p>
 
             {/* Expressive Headline */}
-            <h1 className="hero-stagger mt-4 text-[2.15rem] font-extrabold leading-[1.12] tracking-tight text-gray-900 sm:text-5xl lg:text-[3.4rem] lg:leading-[1.1]">
+            <h1 className="hero-stagger mt-4 max-w-4xl text-[2.35rem] font-extrabold leading-[1.08] tracking-[-0.045em] text-gray-900 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.05]">
               Your next big idea deserves more than just a website.{" "}
               <span className="font-serif-display font-normal italic text-blue-600">
                 It deserves a powerful digital experience.

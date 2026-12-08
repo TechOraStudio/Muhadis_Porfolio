@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 
 export default function ProjectCard({ project, index }) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-[22px] border border-gray-200/90 bg-white shadow-[0_14px_40px_-28px_rgba(15,23,42,0.42)] transition-all duration-300 hover:-translate-y-1.5 hover:border-blue-300 hover:shadow-[0_28px_60px_-30px_rgba(37,99,235,0.32)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-zinc-200/90 bg-white shadow-[0_12px_32px_-24px_rgba(24,24,27,.28)] transition-all duration-300 hover:-translate-y-1 hover:border-[#b8b5ff] hover:shadow-[0_24px_48px_-28px_rgba(99,91,255,.35)]">
       <Link
         to={`/projects/${project.slug}`}
         className="relative block h-44 w-full overflow-hidden border-b border-gray-100 bg-gray-100 sm:h-56"

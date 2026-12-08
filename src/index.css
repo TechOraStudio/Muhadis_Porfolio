@@ -2,15 +2,15 @@
 
 @layer base {
   :root {
-    --bg-canvas: #fafaf8;
+    --bg-canvas: #f7f7fa;
     --bg-surface: #ffffff;
-    --bg-subtle: #f3f4f6;
-    --text-primary: #111827;
-    --text-secondary: #4b5563;
-    --text-muted: #6b7280;
-    --accent-blue: #2563eb;
-    --accent-blue-dark: #1d4ed8;
-    --border-subtle: #e5e7eb;
+    --bg-subtle: #f1f1f4;
+    --text-primary: #18181b;
+    --text-secondary: #52525b;
+    --text-muted: #71717a;
+    --accent-blue: #635bff;
+    --accent-blue-dark: #5048e5;
+    --border-subtle: #e4e4e7;
   }
 
   html {
@@ -70,7 +70,9 @@
 }
 
 .font-serif-display {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  font-style: normal;
+  letter-spacing: -0.035em;
 }
 
 .font-mono-code {
@@ -79,8 +81,43 @@
 
 /* Subtle editorial dot grid */
 .bg-editorial-grid {
-  background-image: radial-gradient(rgba(17, 24, 39, 0.08) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-image:
+    linear-gradient(rgba(99, 91, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 91, 255, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Figma-inspired neutral design system */
+.bg-\[\#FAFAF8\] {
+  background-color: #f7f7fa !important;
+}
+
+.bg-blue-600 {
+  background-color: #635bff !important;
+}
+
+.hover\:bg-blue-600:hover {
+  background-color: #5048e5 !important;
+}
+
+.bg-blue-700,
+.hover\:bg-blue-700:hover {
+  background-color: #5048e5 !important;
+}
+
+.text-blue-600,
+.text-blue-700 {
+  color: #635bff !important;
+}
+
+.border-blue-600,
+.border-blue-300 {
+  border-color: #b8b5ff !important;
+}
+
+.bg-blue-50,
+.bg-blue-100 {
+  background-color: #efefff !important;
 }
 
 /* Custom scrollbar */

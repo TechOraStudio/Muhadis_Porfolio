@@ -39,7 +39,7 @@ export default function CreativeWork() {
         description="Separate from my primary software engineering work, I also have a background in graphic design and visual branding."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-6 md:grid-cols-2">
             {CREATIVE_AREAS.map((area) => (

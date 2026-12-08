@@ -51,7 +51,7 @@ export default function Journey() {
         description="A transparent timeline distinguishing organizational responsibilities, virtual internship training, formal education, and independent learning."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-5xl px-6 space-y-6">
           {JOURNEY_ITEMS.map((item) => (
             <article

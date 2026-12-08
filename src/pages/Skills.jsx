@@ -17,7 +17,7 @@ export default function Skills() {
         description="A focused set of languages, frameworks, databases, and software engineering fundamentals I use to build reliable applications."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {SKILL_GROUPS.map((group) => (

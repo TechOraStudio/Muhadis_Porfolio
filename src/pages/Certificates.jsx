@@ -31,7 +31,7 @@ export default function Certificates() {
         description="A collection of verified training certificates and participation credentials. Click any certificate to view it in full size."
       />
 
-      <section className="bg-white py-16 sm:py-24">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-10 flex flex-wrap gap-2">
             {CERTIFICATE_CATEGORIES.map((category) => (

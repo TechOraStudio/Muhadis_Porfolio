@@ -84,7 +84,7 @@ export default function ProjectDetails() {
         </div>
       </section>
 
-      <section className="bg-white py-16 sm:py-20">
+      <section className="border-t border-zinc-200/80 bg-[#F7F7FA] py-16 sm:py-20">
         <div className="mx-auto max-w-5xl px-6 space-y-12">
           {project.image && (
             <div className="overflow-hidden rounded-2xl border border-gray-200 shadow-sm">
