@@ -6,46 +6,52 @@ const NOTIFY_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_NOTIFY_TEMPLATE_ID;
 const REPLY_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_REPLY_TEMPLATE_ID;
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-// Pause between the two emails, in milliseconds (2000 = 2 seconds)
 const AUTO_REPLY_DELAY_MS = 2000;
-
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-function Contact() {
+export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
-    subject: "",
+    projectType: "Custom Software Development",
+    budget: "",
     message: "",
+    honeypot: "",
   });
 
-  const [status, setStatus] = useState({
-    type: "",
-    message: "",
-  });
-
+  const [status, setStatus] = useState({ type: "", message: "" });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-
-    setFormData((prev) => ({
-      ...prev,
-      [name]: value,
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    // Basic honeypot spam check
+    if (formData.honeypot) return;
+
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      setStatus({
+        type: "error",
+        message: "Please fill in your name, email address, and project details.",
+      });
+      return;
+    }
+
     setIsSubmitting(true);
     setStatus({ type: "", message: "" });
 
-    // These keys must match the {{variables}} used in both templates
+    const subjectLine = formData.budget
+      ? `${formData.projectType} (${formData.budget})`
+      : formData.projectType;
+
     const templateParams = {
       name: formData.name.trim(),
       email: formData.email.trim(),
-      subject: formData.subject.trim(),
+      subject: subjectLine,
       message: formData.message.trim(),
       time: new Date().toLocaleString("en-GB", {
         dateStyle: "medium",
@@ -54,15 +60,12 @@ function Contact() {
     };
 
     try {
-      // 1) Message to me (this one must succeed)
       await emailjs.send(SERVICE_ID, NOTIFY_TEMPLATE_ID, templateParams, {
         publicKey: PUBLIC_KEY,
       });
 
-      // 2) Auto-reply to the visitor (if this fails, the message
-      //    still reached me, so don't show an error to the visitor)
       try {
-        await sleep(AUTO_REPLY_DELAY_MS); // button stays on "Sending..." meanwhile
+        await sleep(AUTO_REPLY_DELAY_MS);
         await emailjs.send(SERVICE_ID, REPLY_TEMPLATE_ID, templateParams, {
           publicKey: PUBLIC_KEY,
         });
@@ -72,15 +75,23 @@ function Contact() {
 
       setStatus({
         type: "success",
-        message: "Your message has been sent successfully.",
+        message: "Thank you! Your project inquiry has been sent successfully.",
       });
 
-      setFormData({ name: "", email: "", subject: "", message: "" });
+      setFormData({
+        name: "",
+        email: "",
+        projectType: "Custom Software Development",
+        budget: "",
+        message: "",
+        honeypot: "",
+      });
     } catch (error) {
       console.error("EmailJS error:", error);
       setStatus({
         type: "error",
-        message: "Unable to send your message. Please try again.",
+        message:
+          "Unable to send your message right now. Please email muhadismgl.tech@gmail.com directly.",
       });
     } finally {
       setIsSubmitting(false);
@@ -90,270 +101,236 @@ function Contact() {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-slate-950 px-6 py-24"
+      className="border-t border-gray-200/80 bg-white py-20 sm:py-28"
     >
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-10 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/10 blur-3xl" />
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-12 lg:grid-cols-12">
+          {/* Left Column */}
+          <div className="lg:col-span-5">
+            <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-blue-600">
+              Start a Project
+            </p>
+            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+              Have an idea?{" "}
+              <span className="font-serif-display font-normal italic text-blue-600">
+                Let&apos;s turn it into something real.
+              </span>
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-gray-600">
+              Whether you need a custom business application, a management
+              system, or a modern website, let&apos;s discuss your requirements
+              and explore the right solution.
+            </p>
 
-      <div className="relative mx-auto max-w-7xl">
-        {/* Header */}
-        <div className="mx-auto mb-14 max-w-3xl text-center">
-          <p className="mb-3 font-mono text-sm tracking-widest text-blue-400">
-            // CONTACT
-          </p>
-
-          <h2 className="text-4xl font-black tracking-tight text-white md:text-5xl">
-            Let’s Build Something
-          </h2>
-
-          <p className="mt-5 text-lg leading-8 text-slate-400">
-            Have a project, opportunity, or idea in mind? Feel free to
-            get in touch. I’m always open to discussing software
-            development opportunities and interesting projects.
-          </p>
-        </div>
-
-        {/* Main Contact Area */}
-        <div className="grid gap-8 lg:grid-cols-5">
-          {/* Left Side */}
-          <div className="lg:col-span-2">
-            <div className="h-full rounded-3xl border border-slate-800 bg-slate-900/60 p-7 shadow-2xl shadow-black/20 backdrop-blur-xl">
-              <div className="mb-8">
-                <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-500/20 bg-blue-500/10 font-mono text-lg font-bold text-blue-400">
-                  MM.
+            {/* Direct Channels */}
+            <div className="mt-8 space-y-4">
+              <a
+                href="mailto:muhadismgl.tech@gmail.com"
+                className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    Email
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    muhadismgl.tech@gmail.com
+                  </p>
                 </div>
+                <span className="text-sm text-blue-600">↗</span>
+              </a>
 
-                <h3 className="text-2xl font-bold text-white">
-                  Get in Touch
-                </h3>
-
-                <p className="mt-3 leading-7 text-slate-400">
-                  Whether you’re looking for a developer, want to discuss
-                  a project, or simply want to connect, send me a message.
-                </p>
-              </div>
-
-              {/* Contact Details */}
-              <div className="space-y-4">
-                {/* Email */}
-                <a
-                  href="mailto:muhadismgl.tech@gmail.com"
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-blue-400">
-                    @
-                  </div>
-
-                  <div className="min-w-0">
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                      Email
-                    </p>
-
-                    <p className="mt-1 truncate text-sm font-medium text-slate-200 group-hover:text-blue-400">
-                      muhadismgl.tech@gmail.com
-                    </p>
-                  </div>
-                </a>
-
-                {/* GitHub */}
-                <a
-                  href="https://github.com/Techorastudio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-sm font-bold text-blue-400">
-                    GH
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                      GitHub
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium text-slate-200 group-hover:text-blue-400">
-                      TechOraStudio ↗
-                    </p>
-                  </div>
-                </a>
-
-                {/* LinkedIn */}
-                <a
-                  href="https://linkedin.com/in/techOrastudio"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 rounded-2xl border border-slate-800 bg-slate-950/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40"
-                >
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-500/10 text-sm font-bold text-blue-400">
-                    in
-                  </div>
-
-                  <div>
-                    <p className="text-xs font-medium uppercase tracking-wider text-slate-500">
-                      LinkedIn
-                    </p>
-
-                    <p className="mt-1 text-sm font-medium text-slate-200 group-hover:text-blue-400">
-                      Muhammad Muhadis ↗
-                    </p>
-                  </div>
-                </a>
-              </div>
-
-              {/* Availability */}
-              <div className="mt-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-4">
-                <div className="flex items-center gap-3">
-                  <span className="relative flex h-3 w-3">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
-                    <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-400" />
-                  </span>
-
-                  <span className="text-sm font-medium text-emerald-400">
-                    Open to opportunities
-                  </span>
+              <a
+                href="https://github.com/TechOraStudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    GitHub
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    github.com/TechOraStudio
+                  </p>
                 </div>
+                <span className="text-sm text-blue-600">↗</span>
+              </a>
 
-                <p className="mt-2 text-sm leading-6 text-slate-500">
-                  Available for software development projects and
-                  professional opportunities.
-                </p>
-              </div>
+              <a
+                href="https://linkedin.com/in/techOrastudio"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-between rounded-xl border border-gray-200 bg-[#FAFAF8] p-4 transition-colors hover:border-blue-300 hover:bg-white"
+              >
+                <div>
+                  <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    LinkedIn
+                  </p>
+                  <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    linkedin.com/in/techOrastudio
+                  </p>
+                </div>
+                <span className="text-sm text-blue-600">↗</span>
+              </a>
             </div>
           </div>
 
-          {/* Right Side Form */}
-          <div className="lg:col-span-3">
-            <div className="rounded-3xl border border-slate-800 bg-slate-900/60 p-7 shadow-2xl shadow-black/20 backdrop-blur-xl md:p-8">
-              {/* Editor Header */}
-              <div className="mb-8 flex items-center gap-2 border-b border-slate-800 pb-5">
-                <span className="h-3 w-3 rounded-full bg-red-400/80" />
-                <span className="h-3 w-3 rounded-full bg-yellow-400/80" />
-                <span className="h-3 w-3 rounded-full bg-green-400/80" />
+          {/* Right Column — Form */}
+          <div className="lg:col-span-7">
+            <form
+              onSubmit={handleSubmit}
+              className="rounded-2xl border border-gray-200 bg-[#FAFAF8] p-6 shadow-sm sm:p-8"
+              noValidate
+            >
+              {/* Honeypot */}
+              <input
+                type="text"
+                name="honeypot"
+                value={formData.honeypot}
+                onChange={handleChange}
+                tabIndex={-1}
+                autoComplete="off"
+                className="hidden"
+                aria-hidden="true"
+              />
 
-                <span className="ml-3 font-mono text-xs text-slate-500">
-                  message.js
-                </span>
-              </div>
-
-              <form onSubmit={handleSubmit} className="space-y-6">
-                {/* Name */}
+              <div className="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="name"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    className="mb-1.5 block text-sm font-semibold text-gray-800"
                   >
-                    Your Name
+                    Your Name <span className="text-blue-600">*</span>
                   </label>
-
                   <input
                     id="name"
-                    type="text"
                     name="name"
+                    type="text"
+                    required
                     value={formData.name}
                     onChange={handleChange}
-                    required
                     placeholder="Muhammad Ali"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                   />
                 </div>
 
-                {/* Email */}
                 <div>
                   <label
                     htmlFor="email"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    className="mb-1.5 block text-sm font-semibold text-gray-800"
                   >
-                    Email Address
+                    Email Address <span className="text-blue-600">*</span>
                   </label>
-
                   <input
                     id="email"
-                    type="email"
                     name="email"
+                    type="email"
+                    required
                     value={formData.email}
                     onChange={handleChange}
-                    required
-                    placeholder="you@example.com"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
+                    placeholder="you@company.com"
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                   />
                 </div>
+              </div>
 
-                {/* Subject */}
+              <div className="mt-5 grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
-                    htmlFor="subject"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="projectType"
+                    className="mb-1.5 block text-sm font-semibold text-gray-800"
                   >
-                    Subject
+                    Project Type
                   </label>
-
-                  <input
-                    id="subject"
-                    type="text"
-                    name="subject"
-                    value={formData.subject}
+                  <select
+                    id="projectType"
+                    name="projectType"
+                    value={formData.projectType}
                     onChange={handleChange}
-                    required
-                    placeholder="Project Discussion"
-                    className="w-full rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                  />
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+                  >
+                    <option value="Custom Software Development">
+                      Custom Software Development
+                    </option>
+                    <option value="Full-Stack Web Application">
+                      Full-Stack Web Application
+                    </option>
+                    <option value="Business Website">Business Website</option>
+                    <option value="Backend & API Development">
+                      Backend &amp; API Development
+                    </option>
+                    <option value="Other / General Inquiry">
+                      Other / General Inquiry
+                    </option>
+                  </select>
                 </div>
 
-                {/* Message */}
                 <div>
                   <label
-                    htmlFor="message"
-                    className="mb-2 block text-sm font-medium text-slate-300"
+                    htmlFor="budget"
+                    className="mb-1.5 block text-sm font-semibold text-gray-800"
                   >
-                    Message
+                    Budget Range <span className="text-xs font-normal text-gray-500">(Optional)</span>
                   </label>
-
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
+                  <select
+                    id="budget"
+                    name="budget"
+                    value={formData.budget}
                     onChange={handleChange}
-                    rows="6"
-                    required
-                    placeholder="Tell me about your project..."
-                    className="w-full resize-none rounded-xl border border-slate-800 bg-slate-950 px-4 py-3.5 text-sm text-white outline-none transition-all duration-300 placeholder:text-slate-600 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10"
-                  />
-                </div>
-
-                {/* Status Message */}
-                {status.message && (
-                  <div
-                    className={`rounded-xl border px-4 py-3 text-sm ${
-                      status.type === "success"
-                        ? "border-emerald-500/20 bg-emerald-500/10 text-emerald-400"
-                        : "border-red-500/20 bg-red-500/10 text-red-400"
-                    }`}
+                    className="w-full rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
                   >
-                    {status.message}
-                  </div>
-                )}
+                    <option value="">Prefer to discuss</option>
+                    <option value="Under $500">Under $500</option>
+                    <option value="$500 - $1,500">$500 – $1,500</option>
+                    <option value="$1,500 - $3,000">$1,500 – $3,000</option>
+                    <option value="$3,000+">$3,000+</option>
+                  </select>
+                </div>
+              </div>
 
-                {/* Submit */}
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="group relative w-full overflow-hidden rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-xl hover:shadow-blue-500/20 disabled:cursor-not-allowed disabled:opacity-60"
+              <div className="mt-5">
+                <label
+                  htmlFor="message"
+                  className="mb-1.5 block text-sm font-semibold text-gray-800"
                 >
-                  <span className="relative z-10">
-                    {isSubmitting ? "Sending..." : "Send Message ↗"}
-                  </span>
+                  Project Details <span className="text-blue-600">*</span>
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  rows={5}
+                  required
+                  value={formData.message}
+                  onChange={handleChange}
+                  placeholder="Tell me about your goals, timeline, and what you'd like to build..."
+                  className="w-full resize-none rounded-xl border border-gray-300 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition-colors placeholder:text-gray-400 focus:border-blue-600 focus:ring-2 focus:ring-blue-600/15"
+                />
+              </div>
 
-                  {!isSubmitting && (
-                    <span className="absolute inset-0 -translate-x-full bg-white/15 transition-transform duration-500 group-hover:translate-x-0" />
-                  )}
-                </button>
-              </form>
-            </div>
+              {status.message && (
+                <div
+                  role="status"
+                  className={`mt-5 rounded-xl border px-4 py-3 text-sm font-medium ${
+                    status.type === "success"
+                      ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                      : "border-red-200 bg-red-50 text-red-800"
+                  }`}
+                >
+                  {status.message}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="mt-6 w-full rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-700 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-60"
+              >
+                {isSubmitting ? "Sending Inquiry..." : "Send Project Inquiry →"}
+              </button>
+            </form>
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-export default Contact;

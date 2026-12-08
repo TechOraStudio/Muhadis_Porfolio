@@ -1,30 +1,50 @@
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About"
-import Skills from "./components/Skills"
-import Journey from "./components/Journey"
-import Certificates from "./components/Certificates"
-import Projects from "./components/Projects"
-import Contact from "./components/Contact"
+import Footer from "./components/Footer";
+import Home from "./pages/Home";
+import Services from "./pages/Services";
+import Projects from "./pages/Projects";
+import ProjectDetails from "./pages/ProjectDetails";
+import About from "./pages/About";
+import Skills from "./pages/Skills";
+import Journey from "./pages/Journey";
+import Certificates from "./pages/Certificates";
+import CreativeWork from "./pages/CreativeWork";
+import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
 
 export default function App() {
   return (
-    <div className="bg-darker text-ivory">
-      <Navbar/>
-      <Hero/>
-      <About/>
-      <Skills/>
-      <Journey/>
-      <Certificates/>
-      <Projects/>
-      <Contact/>
-      
-        {/* TODO — build these next, same pattern as Navbar/Hero:
-        <Projects />   → replaces the old shoe "Products" grid
-        <About />      → replaces "Heritage" story section
-        <Skills />     → replaces "Craft" 4-step section
-        <Contact />    → replaces "Newsletter" section */}
-     
-    </div>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <ScrollToTop />
+      <div className="flex min-h-screen flex-col bg-[#FAFAF8] text-[#111827]">
+        <Navbar />
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/projects" element={<Projects />} />
+            <Route path="/projects/:slug" element={<ProjectDetails />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/skills" element={<Skills />} />
+            <Route path="/journey" element={<Journey />} />
+            <Route path="/certificates" element={<Certificates />} />
+            <Route path="/creative-work" element={<CreativeWork />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+        <Footer />
+      </div>
+    </BrowserRouter>
   );
 }

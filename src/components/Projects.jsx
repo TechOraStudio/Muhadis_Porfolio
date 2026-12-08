@@ -1,209 +1,412 @@
+import { useState, useEffect } from "react";
 import taskFlowImage from "../assets/task-flow.png";
 import ecommerceImage from "../assets/e-commerce.png";
 import skyPulseImage from "../assets/skypulse.png";
 import developerPortfolioImage from "../assets/developer-portfolio.png";
-const projects = [
+
+const PROJECTS = [
   {
+    id: "taskflow",
     title: "TaskFlow",
-    subtitle: "Project Management App",
-    description:
-      "A modern project management application designed to manage projects, tasks, users and workflows through a clean developer-focused interface.",
-    technologies: ["React", "Tailwind CSS", "FastAPI", "REST API"],
-    status: "In Progress",
-   image: taskFlowImage,
-    github: "https://github.com/Techorastudio",
-    live: "#",
-    featured: true,
+    category: "Full-Stack Web Application · Personal Project",
+    status: "Active / In Progress",
+    shortIntro:
+      "A project management application built with a React frontend and a Django REST Framework backend to manage projects, client information, and progress tracking.",
+    problem:
+      "Small teams and independent developers need a clean, structured way to track project details, client information, and task progress without bloated enterprise tools.",
+    objective:
+      "Design and build a decoupled full-stack application with a responsive React interface communicating with a structured Django REST API.",
+    role: "Full-Stack Developer (Frontend UI, REST API integration, Backend models)",
+    technologies: [
+      "React",
+      "Vite",
+      "Tailwind CSS",
+      "Axios",
+      "React Router",
+      "Lucide React",
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "SQLite",
+    ],
+    features: [
+      "Project and client information management",
+      "Project status and progress tracking",
+      "API-based frontend/backend communication via Axios",
+      "Clean, responsive dashboard interface",
+    ],
+    image: taskFlowImage,
+    live: "https://techorastudio.github.io/saasproject/",
+    github: "https://github.com/TechOraStudio/saasproject",
   },
   {
-    title: "E-Commerce Sales Analytics",
-    subtitle: "Python Backend Project",
-    description:
-      "A Python-based sales management and analytics system for handling products, customers, orders and revenue data with database integration.",
-    technologies: ["Python", "OOP", "MySQL", "PyMySQL"],
-    status: "Completed",
-    image: ecommerceImage, 
-     github: "https://github.com/Techorastudio",
-    live: "#",
-    featured: true,
+    id: "school-management",
+    title: "School Management System",
+    category: "Custom Management System · In Development",
+    status: "In Development",
+    shortIntro:
+      "A role-based school administration platform built with Laravel, MySQL, and AdminLTE featuring authentication, user/role management, and profile approval workflows.",
+    problem:
+      "Educational institutions need centralized role-based access control to manage administrators, teachers, students, and profile verification requests securely.",
+    objective:
+      "Build a structured Laravel application with role permissions, authentication, and an administrative approval workflow.",
+    role: "Backend & Full-Stack Developer",
+    technologies: [
+      "Laravel",
+      "PHP",
+      "MySQL",
+      "Laravel Breeze",
+      "Bootstrap",
+      "AdminLTE",
+    ],
+    features: [
+      "Implemented: User management, role management, and authentication",
+      "Implemented: Admin dashboard and profile link request/approval workflow",
+      "Planned: Extended student and teacher management modules",
+    ],
+    image: null,
+    live: "",
+    github: "",
   },
   {
+    id: "community-blog",
+    title: "CommunityBlog",
+    category: "Web Platform · Personal Project",
+    status: "Live",
+    shortIntro:
+      "A live Python/Django-powered community blogging platform hosted on PythonAnywhere for publishing and reading articles.",
+    problem:
+      "Provide a clean, accessible publishing platform where writers and readers can share and browse community posts.",
+    objective:
+      "Deploy a functional, database-driven blogging web application in a live production environment.",
+    role: "Full-Stack Developer",
+    technologies: ["Python", "Django", "HTML5", "CSS3", "PythonAnywhere"],
+    features: [
+      "Live web deployment on PythonAnywhere",
+      "Structured article publishing and browsing",
+      "Server-rendered templates with clean layout",
+    ],
+    image: null,
+    live: "https://techorastudio.pythonanywhere.com/",
+    github: "",
+  },
+  {
+    id: "skypulse",
     title: "SkyPulse",
-    subtitle: "Weather Application",
-    description:
-      "A weather application that provides current weather information and forecasts through a clean and responsive user interface.",
-    technologies: ["JavaScript", "API", "HTML", "CSS"],
+    category: "API Application · Personal Project",
     status: "In Progress",
+    shortIntro:
+      "A JavaScript-based weather application that fetches and displays current weather conditions and forecasts through a clean, responsive interface.",
+    problem:
+      "Deliver real-time weather data in a fast, uncluttered interface that works smoothly across desktop and mobile screens.",
+    objective:
+      "Practice asynchronous JavaScript API consumption, error handling, and responsive UI design.",
+    role: "Frontend Developer",
+    technologies: ["JavaScript", "REST API", "HTML5", "CSS3"],
+    features: [
+      "Real-time weather data fetching via external API",
+      "Clean, responsive forecast display",
+      "Lightweight vanilla JavaScript implementation",
+    ],
     image: skyPulseImage,
-    github: "https://github.com/Techorastudio",
-    live: "#",
-    featured: false,
+    live: "",
+    github: "https://github.com/TechOraStudio",
   },
   {
+    id: "ecommerce-analytics",
+    title: "E-Commerce Sales Analytics",
+    category: "Backend & Data System · Personal Project",
+    status: "Completed",
+    shortIntro:
+      "A Python-based sales management and analytics system for handling products, customers, orders, and revenue data with MySQL database integration.",
+    problem:
+      "Track products, customer orders, and revenue figures reliably using structured object-oriented code and relational storage.",
+    objective:
+      "Build a modular Python backend application integrated with MySQL for structured data management.",
+    role: "Backend Developer",
+    technologies: ["Python", "OOP", "MySQL", "PyMySQL"],
+    features: [
+      "Object-oriented product, customer, and order models",
+      "MySQL database integration via PyMySQL",
+      "Revenue and sales data aggregation",
+    ],
+    image: ecommerceImage,
+    live: "",
+    github: "https://github.com/TechOraStudio",
+  },
+  {
+    id: "developer-portfolio",
     title: "Developer Portfolio",
-    subtitle: "Personal Portfolio",
-    description:
-      "A professional developer portfolio built to showcase my software engineering journey, technical skills, projects and experience.",
-    technologies: ["React", "Vite", "Tailwind CSS"],
+    category: "Personal Brand · Active",
     status: "Active",
+    shortIntro:
+      "This client-focused software engineering portfolio designed to showcase real projects, technical capabilities, and a clear development process.",
+    problem:
+      "Present technical skills, real project case studies, and services in a trustworthy, conversion-focused format.",
+    objective:
+      "Create an editorial, high-performance React application deployed on GitHub Pages.",
+    role: "Designer & Frontend Engineer",
+    technologies: ["React", "Vite", "Tailwind CSS", "GSAP", "EmailJS"],
+    features: [
+      "Editorial light-theme design system",
+      "Interactive project case studies and certificate gallery",
+      "Working EmailJS project inquiry form",
+    ],
     image: developerPortfolioImage,
-    github: "https://github.com/Techorastudio",
-    live: "https://techorastudio.github.io/",
-    featured: false,
+    live: "https://techorastudio.github.io/Muhadis_Porfolio/",
+    github: "https://github.com/TechOraStudio/Muhadis_Porfolio",
   },
 ];
 
-function Projects() {
+export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") setSelectedProject(null);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
   return (
     <section
-      id="projects"
-      className="relative overflow-hidden bg-slate-950 px-6 py-24"
+      id="work"
+      className="border-t border-gray-200/80 bg-[#FAFAF8] py-20 sm:py-28"
     >
-      {/* Background Glow */}
-      <div className="pointer-events-none absolute left-1/2 top-20 h-96 w-96 -translate-x-1/2 rounded-full bg-blue-600/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-7xl">
+      <div className="mx-auto max-w-7xl px-6">
         {/* Header */}
-        <div className="mb-14 max-w-3xl">
-          <p className="mb-3 font-mono text-sm tracking-widest text-blue-400">
-            // PROJECTS
+        <div className="max-w-3xl">
+          <p className="font-mono-code text-xs font-semibold uppercase tracking-widest text-blue-600">
+            Selected Work
           </p>
-
-          <h2 className="text-4xl font-black tracking-tight text-white md:text-5xl">
-            Things I’ve Built
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            Projects &amp;{" "}
+            <span className="font-serif-display font-normal italic text-blue-600">
+              Case Studies
+            </span>
           </h2>
-
-          <p className="mt-5 text-lg leading-8 text-slate-400">
-            A selection of projects where I apply software development,
-            problem-solving and modern technologies to build practical
-            applications.
+          <p className="mt-4 text-base leading-relaxed text-gray-600 sm:text-lg">
+            A selection of personal, academic, and demonstration projects
+            showing how I approach problem-solving, architecture, and user
+            experience.
           </p>
         </div>
 
         {/* Projects Grid */}
-        <div className="grid gap-8 lg:grid-cols-2">
-          {projects.map((project, index) => (
+        <div className="mt-14 grid gap-8 lg:grid-cols-2">
+          {PROJECTS.map((project, index) => (
             <article
-              key={project.title}
-              className={`group relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-900/60 shadow-2xl shadow-black/20 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-blue-500/40 hover:shadow-blue-950/30 ${
-                project.featured ? "lg:p-1" : ""
-              }`}
+              key={project.id}
+              className="group flex flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-300 hover:shadow-xl hover:shadow-gray-900/5"
             >
-              {/* Project Image */}
-              <div className="relative overflow-hidden rounded-t-3xl bg-slate-900">
-                <img
-                  src={project.image}
-                  alt={`${project.title} project screenshot`}
-                  className="h-64 w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                />
+              {/* Preview Image or Clean Architectural Placeholder */}
+              <div className="relative h-60 w-full overflow-hidden border-b border-gray-100 bg-gray-100">
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.title} preview`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                ) : (
+                  <div className="bg-editorial-grid flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-slate-50 to-blue-50/60 p-6 text-center">
+                    <span className="font-mono-code rounded-lg border border-blue-200 bg-white px-3 py-1 text-xs font-semibold text-blue-600">
+                      0{index + 1}
+                    </span>
+                    <p className="mt-3 text-lg font-bold text-gray-900">
+                      {project.title}
+                    </p>
+                    <p className="mt-1 text-xs text-gray-500">
+                      {project.category}
+                    </p>
+                  </div>
+                )}
 
-                {/* Image Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent opacity-70" />
-
-                {/* Project Number */}
-                <div className="absolute left-5 top-5 flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-slate-950/80 font-mono text-sm font-semibold text-slate-300 backdrop-blur-md">
-                  0{index + 1}
-                </div>
-
-                {/* Status */}
-                <div className="absolute right-5 top-5">
-                  <span
-                    className={`rounded-full border px-3 py-1.5 text-xs font-medium backdrop-blur-md ${
-                      project.status === "Completed"
-                        ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
-                        : project.status === "Active"
-                          ? "border-blue-500/30 bg-blue-500/10 text-blue-400"
-                          : "border-amber-500/30 bg-amber-500/10 text-amber-400"
-                    }`}
-                  >
-                    {project.status}
-                  </span>
-                </div>
+                {/* Status Badge */}
+                <span className="absolute right-4 top-4 rounded-full border border-gray-200/90 bg-white/95 px-3 py-1 text-xs font-semibold text-gray-800 shadow-sm backdrop-blur-sm">
+                  {project.status}
+                </span>
               </div>
 
               {/* Content */}
-              <div className="p-6 lg:p-7">
-                {/* Subtitle */}
-                <p className="mb-2 text-sm font-medium text-blue-400">
-                  {project.subtitle}
-                </p>
+              <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
+                <div>
+                  <p className="font-mono-code text-xs font-medium text-blue-600">
+                    {project.category}
+                  </p>
+                  <h3 className="mt-2 text-2xl font-bold text-gray-900">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-gray-600">
+                    {project.shortIntro}
+                  </p>
 
-                {/* Title */}
-                <h3 className="text-2xl font-bold text-white transition-colors duration-300 group-hover:text-blue-400">
-                  {project.title}
+                  {/* Tech Stack */}
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {project.technologies.slice(0, 6).map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                    {project.technologies.length > 6 && (
+                      <span className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-500">
+                        +{project.technologies.length - 6} more
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {/* Actions */}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-5">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition-colors hover:text-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded-md"
+                  >
+                    Read Case Study <span aria-hidden="true">→</span>
+                  </button>
+
+                  <div className="flex items-center gap-3">
+                    {project.github && (
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-700 transition-colors hover:border-gray-300 hover:bg-gray-50"
+                      >
+                        GitHub ↗
+                      </a>
+                    )}
+                    {project.live && (
+                      <a
+                        href={project.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-blue-600"
+                      >
+                        Live Demo ↗
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      {/* Case Study Modal */}
+      {selectedProject && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="case-study-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/60 p-4 backdrop-blur-sm"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl sm:p-8"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <p className="font-mono-code text-xs font-semibold text-blue-600">
+                  {selectedProject.category}
+                </p>
+                <h3
+                  id="case-study-title"
+                  className="mt-1 text-2xl font-bold text-gray-900"
+                >
+                  {selectedProject.title}
                 </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close case study"
+                className="rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-100"
+              >
+                Close ✕
+              </button>
+            </div>
 
-                {/* Description */}
-                <p className="mt-4 leading-7 text-slate-400">
-                  {project.description}
-                </p>
+            {selectedProject.image && (
+              <div className="mt-5 overflow-hidden rounded-xl border border-gray-200">
+                <img
+                  src={selectedProject.image}
+                  alt={`${selectedProject.title} screenshot`}
+                  className="w-full object-cover"
+                />
+              </div>
+            )}
 
-                {/* Technologies */}
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
+            <div className="mt-6 space-y-5 text-sm leading-relaxed text-gray-600">
+              <div>
+                <h4 className="font-semibold text-gray-900">Problem</h4>
+                <p className="mt-1">{selectedProject.problem}</p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">Objective</h4>
+                <p className="mt-1">{selectedProject.objective}</p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">My Role</h4>
+                <p className="mt-1">{selectedProject.role}</p>
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">
+                  Key Features &amp; Implementation
+                </h4>
+                <ul className="mt-2 list-disc space-y-1 pl-5">
+                  {selectedProject.features.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="font-semibold text-gray-900">Technologies</h4>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {selectedProject.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1.5 font-mono text-xs text-slate-300 transition-colors duration-300 group-hover:border-slate-600"
+                      className="rounded-md border border-gray-200 bg-gray-50 px-2.5 py-1 text-xs font-medium text-gray-700"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-
-                {/* Buttons */}
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="rounded-xl border border-slate-700 bg-slate-950 px-5 py-2.5 text-sm font-semibold text-slate-200 transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-500 hover:text-white"
-                  >
-                    GitHub ↗
-                  </a>
-
-                  {project.live !== "#" && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-lg hover:shadow-blue-500/20"
-                    >
-                      Live Demo ↗
-                    </a>
-                  )}
-                </div>
               </div>
+            </div>
 
-              {/* Bottom Glow */}
-              <div className="pointer-events-none absolute bottom-0 left-1/2 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-blue-500/50 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-            </article>
-          ))}
-        </div>
-
-        {/* Bottom CTA */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-5 rounded-2xl border border-slate-800 bg-slate-900/40 px-6 py-6 sm:flex-row">
-          <div>
-            <p className="font-semibold text-white">
-              More projects are on the way.
-            </p>
-
-            <p className="mt-1 text-sm text-slate-500">
-              Building practical software, one project at a time.
-            </p>
+            <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-gray-100 pt-5">
+              {selectedProject.github && (
+                <a
+                  href={selectedProject.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl border border-gray-300 px-4 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
+                >
+                  View Repository ↗
+                </a>
+              )}
+              {selectedProject.live && (
+                <a
+                  href={selectedProject.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                >
+                  Open Live Demo ↗
+                </a>
+              )}
+            </div>
           </div>
-
-          <a
-            href="https://github.com/Techorastudio"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl border border-blue-500/30 bg-blue-500/10 px-5 py-2.5 text-sm font-semibold text-blue-400 transition-all duration-300 hover:border-blue-400 hover:bg-blue-500 hover:text-white"
-          >
-            Explore GitHub ↗
-          </a>
         </div>
-      </div>
+      )}
     </section>
   );
 }
-
-export default Projects;
