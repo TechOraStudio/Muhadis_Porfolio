@@ -10,7 +10,6 @@ import ProjectDetails from "./pages/ProjectDetails";
 import About from "./pages/About";
 import Skills from "./pages/Skills";
 import Journey from "./pages/Journey";
-import Certificates from "./pages/Certificates";
 import CreativeWork from "./pages/CreativeWork";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -18,7 +17,10 @@ import NotFound from "./pages/NotFound";
 function ScrollToTop() {
   const { pathname } = useLocation();
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "auto"
+      : "smooth";
+    window.scrollTo({ top: 0, behavior });
   }, [pathname]);
   return null;
 }
@@ -39,7 +41,6 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/skills" element={<Skills />} />
             <Route path="/journey" element={<Journey />} />
-            <Route path="/certificates" element={<Certificates />} />
             <Route path="/creative-work" element={<CreativeWork />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

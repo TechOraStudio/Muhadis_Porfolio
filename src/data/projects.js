@@ -182,7 +182,7 @@ export const PROJECTS = [
     technologies: ["React", "React Router", "Vite", "Tailwind CSS", "GSAP", "EmailJS"],
     features: [
       "Multi-page architecture with dedicated routes",
-      "Interactive project case studies and certificate gallery",
+      "Interactive project case studies and portfolio project gallery",
       "Working EmailJS project inquiry form",
     ],
     implementationDetails:

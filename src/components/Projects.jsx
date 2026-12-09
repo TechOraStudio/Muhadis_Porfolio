@@ -149,7 +149,7 @@ const PROJECTS = [
     technologies: ["React", "Vite", "Tailwind CSS", "GSAP", "EmailJS"],
     features: [
       "Editorial light-theme design system",
-      "Interactive project case studies and certificate gallery",
+      "Interactive project case studies and portfolio project gallery",
       "Working EmailJS project inquiry form",
     ],
     image: developerPortfolioImage,

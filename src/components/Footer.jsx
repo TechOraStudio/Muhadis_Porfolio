@@ -7,7 +7,6 @@ const FOOTER_LINKS = [
   { label: "About", to: "/about" },
   { label: "Skills", to: "/skills" },
   { label: "Journey", to: "/journey" },
-  { label: "Certificates", to: "/certificates" },
   { label: "Creative Work", to: "/creative-work" },
   { label: "Contact", to: "/contact" },
 ];

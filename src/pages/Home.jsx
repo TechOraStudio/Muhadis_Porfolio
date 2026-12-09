@@ -1,21 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
 import portraitImage from "../assets/Muhammad Muhadis.png";
 import { SERVICES } from "../data/services";
 import { PROJECTS } from "../data/projects";
-import { CERTIFICATES } from "../data/certificates";
 import { SKILL_GROUPS } from "../data/skills";
 import ServiceCard from "../components/ServiceCard";
 import ProjectCard from "../components/ProjectCard";
-import CertificateCard from "../components/CertificateCard";
 import CTASection from "../components/CTASection";
 
 const TECH_HIGHLIGHTS = ["Python", "Django", "React.js", "Laravel", "REST APIs"];
 
 export default function Home() {
   const heroRef = useRef(null);
-  const [previewCert, setPreviewCert] = useState(null);
   const featuredProjects = PROJECTS.filter((project) => project.featured).slice(
     0,
     3
@@ -47,34 +44,23 @@ export default function Home() {
     return () => context.revert();
   }, []);
 
-  useEffect(() => {
-    if (!previewCert) return undefined;
-    const handleKeyDown = (event) => {
-      if (event.key === "Escape") setPreviewCert(null);
-    };
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [previewCert]);
-
   return (
     <>
       <section className="home-hero" ref={heroRef}>
         <div className="home-hero-grid">
           <div className="home-hero-copy">
+            <h1 className="hero-stagger">Muhammad Muhadis</h1>
+            <p className="hero-role hero-stagger">
+              Software Engineer <span aria-hidden="true">·</span> Full-Stack
+              Developer
+            </p>
+            <p className="hero-intro hero-stagger">
+              I make useful things for the real world, turning complicated
+              workflows into clear, reliable digital products—from business
+              systems and backend APIs to thoughtful web experiences.
+            </p>
             <p className="hero-availability hero-stagger">
               Available for custom software &amp; web projects
-            </p>
-            <p className="hero-kicker mono-label hero-stagger">
-              Muhammad Muhadis — Software Engineer
-            </p>
-            <h1 className="hero-stagger">
-              I make useful things for the real world.
-              <span className="serif-accent">Built with purpose.</span>
-            </h1>
-            <p className="hero-intro hero-stagger">
-              I turn complicated workflows into clear, reliable digital
-              products—from business systems and backend APIs to thoughtful web
-              experiences.
             </p>
             <div className="hero-actions hero-stagger">
               <Link to="/contact" className="button-primary">
@@ -95,7 +81,7 @@ export default function Home() {
               />
               <div className="portrait-caption">
                 <div>
-                  <strong>Muhammad Muhadis</strong>
+                  <strong>Thoughtful software, built with purpose</strong>
                   <span>Custom software &amp; web applications</span>
                 </div>
                 <span className="portrait-index">01 / SWE</span>
@@ -250,53 +236,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="folio-section section-paper" style={{ paddingTop: 0 }}>
-        <div className="section-topline">
-          <div>
-            <p className="mono-label section-label">Learning in public</p>
-            <h2>Training, practice &amp; participation.</h2>
-          </div>
-          <Link to="/certificates" className="text-link">
-            View credentials <span aria-hidden="true">↗</span>
-          </Link>
-        </div>
-        <div className="certificate-grid">
-          {CERTIFICATES.slice(0, 3).map((certificate) => (
-            <CertificateCard
-              key={certificate.id}
-              certificate={certificate}
-              onPreview={setPreviewCert}
-            />
-          ))}
-        </div>
-      </section>
-
       <CTASection />
-
-      {previewCert && (
-        <div
-          className="folio-modal-backdrop"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${previewCert.title} certificate preview`}
-          onClick={() => setPreviewCert(null)}
-        >
-          <div className="folio-modal" onClick={(event) => event.stopPropagation()}>
-            <div className="folio-modal-head">
-              <div>
-                <h3>{previewCert.title}</h3>
-                <p>
-                  {previewCert.issuer} · {previewCert.year}
-                </p>
-              </div>
-              <button type="button" onClick={() => setPreviewCert(null)}>
-                Close ✕
-              </button>
-            </div>
-            <img src={previewCert.image} alt={previewCert.title} />
-          </div>
-        </div>
-      )}
     </>
   );
 }

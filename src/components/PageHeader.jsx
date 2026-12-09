@@ -1,6 +1,13 @@
-export default function PageHeader({ eyebrow, title, italicAccent, description }) {
+export default function PageHeader({
+  eyebrow,
+  title,
+  italicAccent,
+  description,
+  image,
+  imageAlt = "",
+}) {
   return (
-    <section className="page-heading">
+    <section className={`page-heading${image ? " page-heading-with-image" : ""}`}>
       <div className="page-heading-inner">
         <p className="mono-label">{eyebrow}</p>
         <h1>
@@ -9,6 +16,11 @@ export default function PageHeader({ eyebrow, title, italicAccent, description }
         </h1>
         {description && <p>{description}</p>}
       </div>
+      {image && (
+        <div className="page-heading-artwork">
+          <img src={image} alt={imageAlt} />
+        </div>
+      )}
     </section>
   );
 }
