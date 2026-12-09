@@ -2,6 +2,8 @@ import taskFlowImage from "../assets/task-flow.png";
 import ecommerceImage from "../assets/e-commerce.png";
 import skyPulseImage from "../assets/skypulse.png";
 import developerPortfolioImage from "../assets/developer-portfolio.png";
+import schoolManagementImage from "../assets/School management.jpeg";
+import communityBlogImage from "../assets/comunity blog.jpeg";
 
 export const PROJECTS = [
   {
@@ -75,7 +77,7 @@ export const PROJECTS = [
     ],
     implementationDetails:
       "Core authentication, role management, and profile link approval workflows are implemented; student and teacher management modules are currently planned.",
-    image: null,
+    image: schoolManagementImage,
     live: "",
     github: "",
   },
@@ -103,7 +105,7 @@ export const PROJECTS = [
     ],
     implementationDetails:
       "Hosted live on PythonAnywhere, demonstrating end-to-end Django deployment.",
-    image: null,
+    image: communityBlogImage,
     live: "https://techorastudio.pythonanywhere.com/",
     github: "",
   },
