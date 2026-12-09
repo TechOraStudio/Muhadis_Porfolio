@@ -114,10 +114,10 @@ export default function Contact() {
         <div className="page-inner contact-layout">
             {/* Direct Channels */}
             <div className="contact-aside">
-              <h2 className="text-xl font-bold text-gray-900">
+              <h2>
                 Direct Contact Channels
               </h2>
-              <p className="text-sm leading-relaxed text-gray-600">
+              <p>
                 Prefer to reach out directly? Use any of the channels below.
               </p>
 
@@ -126,14 +126,14 @@ export default function Contact() {
                   href="mailto:muhadismgl.tech@gmail.com"
                 >
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <p className="contact-channel-label">
                       Email
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    <p className="contact-channel-value">
                       muhadismgl.tech@gmail.com
                     </p>
                   </div>
-                  <span className="text-sm text-blue-600">↗</span>
+                  <span className="contact-channel-icon">↗</span>
                 </a>
 
                 <a
@@ -142,14 +142,14 @@ export default function Contact() {
                   rel="noopener noreferrer"
                 >
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <p className="contact-channel-label">
                       GitHub
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    <p className="contact-channel-value">
                       github.com/TechOraStudio
                     </p>
                   </div>
-                  <span className="text-sm text-blue-600">↗</span>
+                  <span className="contact-channel-icon">↗</span>
                 </a>
 
                 <a
@@ -158,14 +158,14 @@ export default function Contact() {
                   rel="noopener noreferrer"
                 >
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+                    <p className="contact-channel-label">
                       LinkedIn
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-gray-900">
+                    <p className="contact-channel-value">
                       linkedin.com/in/techOrastudio
                     </p>
                   </div>
-                  <span className="text-sm text-blue-600">↗</span>
+                  <span className="contact-channel-icon">↗</span>
                 </a>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default function Contact() {
                     <label
                       htmlFor="name"
                     >
-                      Your Name <span className="text-blue-600">*</span>
+                      Your Name <span className="required">*</span>
                     </label>
                     <input
                       id="name"
@@ -210,7 +210,7 @@ export default function Contact() {
                     <label
                       htmlFor="email"
                     >
-                      Email Address <span className="text-blue-600">*</span>
+                      Email Address <span className="required">*</span>
                     </label>
                     <input
                       id="email"
@@ -258,7 +258,7 @@ export default function Contact() {
                       htmlFor="budget"
                     >
                       Budget Range{" "}
-                      <span className="text-xs font-normal text-gray-500">
+                      <span className="contact-budget-note">
                         (Optional)
                       </span>
                     </label>
@@ -281,7 +281,7 @@ export default function Contact() {
                   <label
                     htmlFor="message"
                   >
-                    Project Details <span className="text-blue-600">*</span>
+                    Project Details <span className="required">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -297,11 +297,7 @@ export default function Contact() {
                 {status.message && (
                   <div
                     role="status"
-                    className={`mt-5 rounded-xl border px-4 py-3 text-sm font-medium ${
-                      status.type === "success"
-                        ? "border-emerald-200 bg-emerald-50 text-emerald-800"
-                        : "border-red-200 bg-red-50 text-red-800"
-                    }`}
+                    className={`contact-status contact-status-${status.type}`}
                   >
                     {status.message}
                   </div>

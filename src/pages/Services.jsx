@@ -3,7 +3,6 @@ import PageHeader from "../components/PageHeader";
 import ServiceCard from "../components/ServiceCard";
 import CTASection from "../components/CTASection";
 import { SERVICES } from "../data/services";
-import servicesPoster from "../assets/services-poster.jpeg";
 
 export default function Services() {
   useEffect(() => {
@@ -17,8 +16,6 @@ export default function Services() {
         title="Practical Digital Solutions Built Around"
         italicAccent="Real Business Needs"
         description="I help businesses and individuals turn ideas into reliable, maintainable software—focusing on clarity, usability, and clean engineering."
-        image={servicesPoster}
-        imageAlt="TechOra Studio promotional artwork for web development, programming, and backend services."
       />
 
       <section className="page-content">
