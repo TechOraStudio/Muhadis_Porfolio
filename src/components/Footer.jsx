@@ -6,7 +6,7 @@ const FOOTER_LINKS = [
   { label: "Projects", to: "/projects" },
   { label: "About", to: "/about" },
   { label: "Skills", to: "/skills" },
-  { label: "Journey", to: "/journey" },
+  { label: "Experience & Education", to: "/journey" },
   { label: "Creative Work", to: "/creative-work" },
   { label: "Contact", to: "/contact" },
 ];
@@ -20,7 +20,7 @@ export default function Footer() {
         <div>
           <p className="footer-name">Muhammad Muhadis</p>
           <p className="footer-role">
-            Software Engineer · Custom Software &amp; Web Applications
+            Software Engineer · Python &amp; Django · Full-Stack Developer
           </p>
           <p className="footer-description">
             Building practical digital solutions that help businesses turn

@@ -153,7 +153,7 @@ const PROJECTS = [
       "Working EmailJS project inquiry form",
     ],
     image: developerPortfolioImage,
-    live: "https://techorastudio.github.io/Muhadis_Porfolio/",
+    live: "https://mohsin-recruiter-portfolio.vercel.app/",
     github: "https://github.com/TechOraStudio/Muhadis_Porfolio",
   },
 ];

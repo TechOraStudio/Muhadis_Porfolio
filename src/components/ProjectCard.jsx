@@ -6,7 +6,7 @@ export default function ProjectCard({ project, index = 0 }) {
       <Link
         to={`/projects/${project.slug}`}
         className="project-card-visual"
-        aria-label={`View ${project.title} case study`}
+        aria-label={`View ${project.title} project details`}
       >
         {project.image ? (
           <img
@@ -16,7 +16,9 @@ export default function ProjectCard({ project, index = 0 }) {
           />
         ) : (
           <span className="project-card-placeholder">
-            <span className="mono-label">Case study / 0{index + 1}</span>
+            <span className="mono-label">
+              {project.planned ? "Future vision" : `Case study / 0${index + 1}`}
+            </span>
             <strong>{project.title}</strong>
           </span>
         )}
@@ -31,17 +33,20 @@ export default function ProjectCard({ project, index = 0 }) {
           <Link to={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
         <p>{project.shortIntro}</p>
-        <div className="project-card-tech">
-          {project.technologies.slice(0, 4).map((technology) => (
-            <span key={technology}>{technology}</span>
-          ))}
-          {project.technologies.length > 4 && (
-            <span>+{project.technologies.length - 4}</span>
-          )}
-        </div>
+        {project.technologies.length > 0 && (
+          <div className="project-card-tech">
+            {project.technologies.slice(0, 4).map((technology) => (
+              <span key={technology}>{technology}</span>
+            ))}
+            {project.technologies.length > 4 && (
+              <span>+{project.technologies.length - 4}</span>
+            )}
+          </div>
+        )}
         <div className="project-card-actions">
           <Link to={`/projects/${project.slug}`}>
-            View case study <span aria-hidden="true">↗</span>
+            {project.planned ? "Explore the vision" : "View case study"}{" "}
+            <span aria-hidden="true">↗</span>
           </Link>
           <div className="flex items-center gap-3">
             {project.github && (

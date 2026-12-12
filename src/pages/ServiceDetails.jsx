@@ -9,7 +9,7 @@ const RELATED_PROJECTS = {
   "custom-software": ["school-management", "taskflow"],
   "full-stack-web": ["taskflow", "community-blog"],
   "business-websites": ["developer-portfolio", "community-blog"],
-  "backend-api": ["taskflow", "school-management", "ecommerce-analytics"],
+  "backend-api": ["taskflow", "school-management"],
 };
 
 export default function ServiceDetails() {

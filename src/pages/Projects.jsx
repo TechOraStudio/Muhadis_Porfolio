@@ -20,6 +20,29 @@ export default function Projects() {
     activeCategory === "All"
       ? PROJECTS
       : PROJECTS.filter((project) => project.category === activeCategory);
+  const projectGroups = [
+    {
+      title: "Completed & live",
+      eyebrow: "Delivered work",
+      projects: filtered.filter(
+        (project) => !project.planned && ["Completed", "Live"].includes(project.status)
+      ),
+    },
+    {
+      title: "In progress",
+      eyebrow: "Active development",
+      projects: filtered.filter(
+        (project) =>
+          !project.planned &&
+          !["Completed", "Live"].includes(project.status)
+      ),
+    },
+    {
+      title: "Planned initiatives",
+      eyebrow: "Future concepts",
+      projects: filtered.filter((project) => project.planned),
+    },
+  ].filter((group) => group.projects.length > 0);
 
   return (
     <>
@@ -27,7 +50,7 @@ export default function Projects() {
         eyebrow="Selected work / Case studies"
         title="A closer look at"
         italicAccent="what I build"
-        description="A working collection of personal, academic, and demonstration projects—each shaped around a concrete problem and a practical solution."
+        description="A working collection of completed, in-progress, and planned work—with clear status for shipped projects and future ideas."
       />
       <section className="page-content">
         <div className="page-inner">
@@ -45,13 +68,23 @@ export default function Projects() {
               </button>
             ))}
           </div>
-          <div className="project-listing-grid">
-            {filtered.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                project={project}
-                index={index}
-              />
+          <div className="project-groups">
+            {projectGroups.map((group) => (
+              <section key={group.title} className="project-group">
+                <div className="project-group-heading">
+                  <p className="mono-label section-label">{group.eyebrow}</p>
+                  <h2>{group.title}</h2>
+                </div>
+                <div className="project-listing-grid">
+                  {group.projects.map((project, index) => (
+                    <ProjectCard
+                      key={project.slug}
+                      project={project}
+                      index={index}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </div>

@@ -88,6 +88,144 @@ svg {
   background: var(--paper);
 }
 
+.social-dock {
+  position: fixed;
+  z-index: 40;
+  inset: 80% 1.25rem auto;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+  pointer-events: none;
+}
+
+.social-dock.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transition-delay: 0s;
+}
+
+.social-dock-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+.social-dock-item {
+  animation: social-dock-float 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--dock-item-index) * -0.8s);
+}
+
+.social-dock-link {
+  position: relative;
+  display: grid;
+  width: 3.2rem;
+  height: 3.2rem;
+  place-items: center;
+  border: 1px solid rgb(221 214 254 / 18%);
+  border-radius: 1.1rem;
+  background: rgb(27 24 40 / 78%);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 25%), inset 0 1px 0 rgb(255 255 255 / 8%);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  text-decoration: none;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.social-dock-link svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+  transition: transform 180ms ease;
+}
+
+.social-dock-link:hover,
+.social-dock-link:focus-visible {
+  z-index: 1;
+  transform: scale(1.1);
+  border-color: rgb(221 214 254 / 38%);
+  background: rgb(34 30 50 / 96%);
+  box-shadow: 0 14px 34px rgb(0 0 0 / 35%), 0 0 22px currentColor;
+}
+
+.social-dock-link:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.social-dock-linkedin {
+  color: #0a66c2;
+}
+
+.social-dock-whatsapp {
+  color: #25d366;
+}
+
+.social-dock-fiverr {
+  color: #1dbf73;
+}
+
+.social-dock-upwork {
+  color: #14a800;
+}
+
+.social-dock-tooltip {
+  position: absolute;
+  top: 50%;
+  padding: 0.42rem 0.62rem;
+  border: 1px solid var(--border);
+  border-radius: 0.55rem;
+  background: rgb(17 16 26 / 96%);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 28%);
+  color: var(--text-primary);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%) scale(0.96);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+  white-space: nowrap;
+}
+
+.social-dock-left .social-dock-tooltip {
+  left: calc(100% + 0.55rem);
+  transform-origin: left center;
+}
+
+.social-dock-right .social-dock-tooltip {
+  right: calc(100% + 0.55rem);
+  transform-origin: right center;
+}
+
+.social-dock-link:hover .social-dock-tooltip,
+.social-dock-link:focus-visible .social-dock-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+@keyframes social-dock-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
 .mono-label {
   font-family: var(--mono);
   font-size: 0.68rem;
@@ -487,6 +625,12 @@ svg {
   line-height: 0.98;
 }
 
+.section-topline .services-intro {
+  max-width: 32rem;
+  margin-top: 0.9rem;
+  font-size: 0.88rem;
+}
+
 .section-topline p {
   max-width: 30rem;
   margin: 0;
@@ -528,7 +672,7 @@ svg {
 
 .services-preview-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   width: min(100%, 1300px);
   margin-inline: auto;
   border-top: 1px solid var(--line);
@@ -547,6 +691,11 @@ svg {
 .service-card + .service-card {
   padding-left: 1.25rem;
   border-left: 1px solid var(--line);
+}
+
+.service-card:nth-child(3n + 1) {
+  padding-left: 0;
+  border-left: 0;
 }
 
 .service-card:hover {
@@ -870,6 +1019,271 @@ svg {
   color: white;
 }
 
+.techora-section {
+  background:
+    radial-gradient(ellipse at 10% 12%, rgb(139 92 246 / 11%), transparent 34%),
+    var(--section-bg);
+  color: var(--text-primary);
+}
+
+.techora-inner {
+  width: min(100%, 1300px);
+  margin-inline: auto;
+}
+
+.techora-section-heading {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.techora-section-heading .mono-label {
+  color: var(--lavender);
+}
+
+.techora-section-heading h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  letter-spacing: -0.075em;
+  line-height: 0.98;
+}
+
+.techora-status {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid rgb(196 181 253 / 38%);
+  border-radius: 999px;
+  background: rgb(139 92 246 / 10%);
+  color: var(--lavender-light);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.04em;
+}
+
+.techora-tagline {
+  margin: 0.9rem 0 0;
+  color: var(--lavender-light);
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+}
+
+.techora-intro {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 2rem;
+  margin-top: 1.6rem;
+}
+
+.techora-intro > p,
+.techora-intro > div > p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  line-height: 1.75;
+}
+
+.techora-intro > div {
+  padding-left: 1.2rem;
+  border-left: 1px solid var(--border);
+}
+
+.techora-intro > div .mono-label {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--lavender);
+}
+
+.techora-departments {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.techora-department {
+  min-width: 0;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  background: rgb(27 24 40 / 72%);
+}
+
+.techora-department > .mono-label {
+  color: var(--accent);
+}
+
+.techora-department h3 {
+  margin: 0.8rem 0 0;
+  font-size: 0.95rem;
+  letter-spacing: -0.035em;
+}
+
+.techora-department p {
+  margin: 0.55rem 0 0;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  line-height: 1.65;
+}
+
+.techora-bottom {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-top: 1.6rem;
+}
+
+.techora-roadmap > .mono-label {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: var(--lavender);
+}
+
+.techora-roadmap > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.techora-roadmap > div > span {
+  padding: 0.45rem 0.62rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.64rem;
+}
+
+.techora-section .button-primary {
+  white-space: nowrap;
+}
+
+.techora-compact-wrap {
+  padding: 0 max(1.5rem, calc((100vw - 1300px) / 2)) clamp(3.5rem, 6vw, 5rem);
+  background: var(--paper);
+}
+
+.techora-compact {
+  padding: clamp(1.4rem, 3vw, 2.2rem);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 96% 0%, rgb(167 139 250 / 12%), transparent 42%),
+    var(--surface-card);
+  color: var(--text-primary);
+}
+
+.techora-compact .techora-section-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.techora-compact .techora-tagline {
+  margin-top: 0.6rem;
+  font-size: 1.35rem;
+}
+
+.techora-compact > p:not(.techora-tagline) {
+  max-width: 54rem;
+  margin: 0.75rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.techora-compact .text-link {
+  margin-top: 1rem;
+}
+
+.techora-project-content {
+  display: grid;
+  gap: clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.techora-project-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.techora-project-overview article,
+.techora-department-details article,
+.techora-roadmap-details article {
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+}
+
+.techora-project-overview h2,
+.techora-detail-heading h2 {
+  margin: 0.6rem 0 0;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  letter-spacing: -0.055em;
+}
+
+.techora-project-overview article > p:last-child,
+.techora-roadmap-details article > p {
+  margin: 0.8rem 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.75;
+}
+
+.techora-detail-section {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.techora-department-details {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.techora-department-details article > .mono-label,
+.techora-roadmap-details article > .mono-label {
+  color: var(--accent);
+}
+
+.techora-department-details h3,
+.techora-roadmap-details h3 {
+  margin: 0.65rem 0 0;
+  font-size: 1rem;
+  letter-spacing: -0.035em;
+}
+
+.techora-department-details ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.techora-department-details li {
+  padding: 0.38rem 0.55rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.62rem;
+}
+
+.techora-roadmap-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.techora-objectives ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem 1.5rem;
+  padding-left: 1.2rem;
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.7;
+}
+
 .folio-cta-section {
   padding: 2.5rem max(1.5rem, calc((100vw - 1300px) / 2)) 5rem;
   background: var(--bg-primary);
@@ -1183,6 +1597,26 @@ svg {
   aspect-ratio: 1.72;
 }
 
+.project-groups {
+  display: grid;
+  gap: 4rem;
+}
+
+.project-group-heading {
+  margin-bottom: 1.2rem;
+}
+
+.project-group-heading p {
+  margin: 0;
+  color: var(--accent);
+}
+
+.project-group-heading h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.7rem, 3vw, 2.5rem);
+  letter-spacing: -0.07em;
+}
+
 .service-listing-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1479,6 +1913,73 @@ svg {
   line-height: 1.9;
 }
 
+.about-education-card {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.2rem 1.35rem;
+  margin-top: 1.7rem;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse at 92% 10%, rgb(167 139 250 / 12%), transparent 48%),
+    var(--surface-card);
+}
+
+.about-education-card .mono-label {
+  color: var(--lavender);
+}
+
+.about-education-card strong {
+  font-size: 1.12rem;
+}
+
+.about-education-card > span:not(.mono-label):not(.about-semester) {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.about-semester {
+  width: fit-content;
+  padding: 0.34rem 0.6rem;
+  margin-top: 0.35rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--lavender-light);
+  font-size: 0.67rem;
+}
+
+.about-interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.about-interest-list span {
+  padding: 0.42rem 0.62rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  font-size: 0.66rem;
+}
+
+.about-mission {
+  padding: 1.2rem 1.35rem;
+  margin-top: 2rem;
+  border-left: 2px solid var(--accent);
+  background: rgb(139 92 246 / 7%);
+}
+
+.about-mission .mono-label {
+  color: var(--lavender);
+}
+
+.about-mission p {
+  margin: 0.55rem 0 0;
+  color: var(--text-primary);
+  font-size: 0.88rem;
+  line-height: 1.75;
+}
+
 .about-page-subhead {
   padding-top: 2rem;
   margin-top: 2.5rem;
@@ -1532,21 +2033,15 @@ svg {
 
 .skill-matrix {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.8rem;
 }
 
 .skill-group {
-  grid-column: span 2;
   min-height: 15rem;
   padding: 1.5rem;
   border: 1px solid var(--line);
   background: var(--surface-card);
-}
-
-.skill-group:nth-child(1),
-.skill-group:nth-child(4) {
-  grid-column: span 3;
 }
 
 .skill-group h2 {
@@ -1625,7 +2120,8 @@ svg {
   text-transform: uppercase;
 }
 
-.journey-item h2 {
+.journey-item h2,
+.journey-item h3 {
   margin: 0.7rem 0 0;
   font-size: clamp(1.25rem, 2vw, 1.8rem);
   letter-spacing: -0.05em;
@@ -1652,6 +2148,80 @@ svg {
   border-radius: 999px;
   color: var(--text-secondary);
   font-size: 0.62rem;
+}
+
+.journey-page {
+  width: min(100%, 1120px);
+}
+
+.journey-section + .journey-section {
+  padding-top: 3.5rem;
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.journey-section-heading {
+  max-width: 46rem;
+  margin-bottom: 2.5rem;
+}
+
+.journey-section-heading h2 {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  letter-spacing: -0.07em;
+}
+
+.journey-section-heading > p:last-child {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.experience-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 1.2rem;
+  margin-top: 0.9rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-size: 0.61rem;
+}
+
+.education-timeline {
+  border-top: 1px solid var(--line);
+}
+
+.education-timeline-item {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  gap: 1.1rem;
+  padding: 1.35rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.education-timeline-index {
+  padding-top: 0.2rem;
+  color: var(--accent);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+}
+
+.education-timeline-item h3 {
+  margin: 0.35rem 0 0;
+  font-size: 1.12rem;
+  letter-spacing: -0.04em;
+}
+
+.education-timeline-item p {
+  margin: 0.35rem 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.education-timeline-detail {
+  color: var(--lavender);
+  font-size: 0.68rem;
 }
 
 .creative-grid {
@@ -2144,7 +2714,7 @@ svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .service-card:nth-child(3) {
+  .service-card:nth-child(2n + 1) {
     padding-left: 0;
     border-left: 0;
   }
@@ -2523,5 +3093,85 @@ svg {
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+@media (max-width: 760px) {
+  .social-dock {
+    right: 0.55rem;
+    left: 0.55rem;
+  }
+
+  .social-dock-group {
+    gap: 0.65rem;
+  }
+
+  .social-dock-link {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 0.85rem;
+  }
+
+  .social-dock-link svg {
+    width: 1.2rem;
+    height: 1.2rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .social-dock {
+    right: 0.35rem;
+    left: 0.35rem;
+  }
+
+  .social-dock-link {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (max-width: 1020px) {
+  .techora-departments {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .about-page-photo {
+    position: static;
+  }
+
+  .techora-section-heading,
+  .techora-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .techora-intro,
+  .techora-project-overview {
+    grid-template-columns: 1fr;
+  }
+
+  .techora-intro > div {
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--border);
+    border-left: 0;
+  }
+
+  .techora-departments,
+  .techora-department-details,
+  .techora-roadmap-details,
+  .techora-objectives ul {
+    grid-template-columns: 1fr;
+  }
+
+  .techora-section .button-primary {
+    align-self: stretch;
+    justify-content: center;
+  }
+
+  .experience-meta {
+    flex-direction: column;
+    gap: 0.45rem;
   }
 }

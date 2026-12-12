@@ -50,15 +50,15 @@ export const SERVICES = [
   {
     id: "business-websites",
     number: "03",
-    title: "Business Websites",
+    title: "Business Websites & Landing Pages",
     shortDescription:
-      "Modern, responsive, professional websites that help businesses establish a strong online presence.",
+      "Responsive business websites and focused landing pages that build trust and turn visits into inquiries.",
     fullDescription:
-      "Clean, fast-loading, conversion-focused websites built to communicate your brand clearly and turn visitors into inquiries.",
+      "Professional, mobile-friendly websites and landing pages that explain your offer clearly, strengthen your online presence, and help visitors take the next step.",
     businessProblems: [
       "Outdated or non-responsive online presence",
       "Unclear service positioning for potential clients",
-      "Slow, cluttered pages that hurt credibility",
+      "A campaign or service that needs a focused landing page",
     ],
     deliverables: [
       "Business websites",
@@ -74,11 +74,11 @@ export const SERVICES = [
   {
     id: "backend-api",
     number: "04",
-    title: "Backend and API Development",
+    title: "Backend APIs & Integrations",
     shortDescription:
-      "Structured backend systems, database operations, authentication, and API integrations.",
+      "Reliable backend services and REST API integrations to connect your application and its data.",
     fullDescription:
-      "Reliable server-side engineering focused on clean data models, secure authentication, and well-structured REST APIs.",
+      "Structured server-side development and REST APIs that connect frontends, databases, and external services with clear, maintainable application logic.",
     businessProblems: [
       "Unstructured database schemas and slow queries",
       "Need for clean APIs to power web or mobile clients",
@@ -94,5 +94,101 @@ export const SERVICES = [
     technologies: ["Python", "Django", "DRF", "PHP", "Laravel", "MySQL", "PostgreSQL"],
     approach:
       "Modular backend architecture, thorough endpoint testing with Postman, and clean documentation.",
+  },
+  {
+    id: "database-design",
+    number: "05",
+    title: "Database Design & Integration",
+    shortDescription:
+      "Well-structured relational databases that keep application data consistent and easy to manage.",
+    fullDescription:
+      "Database planning and integration for web applications, from organizing entities and relationships to connecting application workflows with reliable data storage.",
+    businessProblems: [
+      "Scattered or duplicated application data",
+      "Unclear relationships between records",
+      "A web application that needs reliable persistent storage",
+    ],
+    deliverables: [
+      "Relational data models",
+      "Database schema setup",
+      "Application-to-database integration",
+      "CRUD data workflows",
+      "MySQL, PostgreSQL, or SQLite setup",
+    ],
+    technologies: ["MySQL", "PostgreSQL", "SQLite", "Django ORM", "Laravel Eloquent"],
+    approach:
+      "Model the data around real application workflows, then connect it with clear and maintainable application logic.",
+  },
+  {
+    id: "admin-dashboards",
+    number: "06",
+    title: "Admin Dashboards & Management Systems",
+    shortDescription:
+      "Centralized dashboards and tools for managing users, records, and everyday operations.",
+    fullDescription:
+      "Purpose-built administration tools that help teams manage information and routine workflows from one clear, organized interface.",
+    businessProblems: [
+      "Operational records spread across multiple tools",
+      "Repetitive manual administration",
+      "Limited visibility into important workflows",
+    ],
+    deliverables: [
+      "Administrative dashboards",
+      "User and record management",
+      "Role-aware management screens",
+      "Approval and review workflows",
+      "Operational status views",
+    ],
+    technologies: ["React.js", "Django", "Laravel", "MySQL", "Bootstrap"],
+    approach:
+      "Start with the team's daily workflow, then build clear views and actions around the information they need to manage.",
+  },
+  {
+    id: "authentication-access",
+    number: "07",
+    title: "Authentication & Role-Based Access",
+    shortDescription:
+      "Login, user management, and permission workflows tailored to how your application is used.",
+    fullDescription:
+      "Authentication and authorization features that organize user access around defined roles and application responsibilities.",
+    businessProblems: [
+      "Users need secure sign-in to private areas",
+      "Different user types need different permissions",
+      "Manual or unclear account approval processes",
+    ],
+    deliverables: [
+      "User registration and login flows",
+      "Role and permission setup",
+      "Protected application areas",
+      "User profile management",
+      "Approval and access request workflows",
+    ],
+    technologies: ["Django", "Django REST Framework", "Laravel", "Laravel Breeze"],
+    approach:
+      "Map access rules to real user roles and apply them consistently across application routes and actions.",
+  },
+  {
+    id: "cms-blog-platforms",
+    number: "08",
+    title: "CMS & Blog Platforms",
+    shortDescription:
+      "Content-focused websites for publishing, organizing, and browsing articles and updates.",
+    fullDescription:
+      "Database-backed publishing platforms that make it easier to organize and present articles, announcements, and other written content.",
+    businessProblems: [
+      "Content is difficult to publish or keep organized",
+      "Readers need a clear way to browse articles",
+      "A project needs its own dedicated publishing platform",
+    ],
+    deliverables: [
+      "Blog and publishing websites",
+      "Article listing and detail pages",
+      "Content categories and navigation",
+      "Responsive reading experiences",
+      "Django-powered content workflows",
+    ],
+    technologies: ["Python", "Django", "HTML5", "CSS3", "SQLite"],
+    approach:
+      "Organize content around readers' needs, with a straightforward publishing structure and accessible layouts.",
   },
 ];

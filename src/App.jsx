@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import SocialContactDock from "./components/SocialContactDock";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import ServiceDetails from "./pages/ServiceDetails";
@@ -47,6 +48,7 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
+        <SocialContactDock />
       </div>
     </BrowserRouter>
   );

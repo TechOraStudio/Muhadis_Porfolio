@@ -8,6 +8,7 @@ import { SKILL_GROUPS } from "../data/skills";
 import ServiceCard from "../components/ServiceCard";
 import ProjectCard from "../components/ProjectCard";
 import CTASection from "../components/CTASection";
+import TechOraStudioSection from "../components/TechOraStudioSection";
 
 const TECH_HIGHLIGHTS = ["Python", "Django", "React.js", "Laravel", "REST APIs"];
 
@@ -17,6 +18,7 @@ export default function Home() {
     0,
     3
   );
+  const featuredServices = SERVICES.slice(0, 3);
 
   useEffect(() => {
     document.title = "Muhammad Muhadis | Software Engineer & Full-Stack Developer";
@@ -51,8 +53,8 @@ export default function Home() {
           <div className="home-hero-copy">
             <h1 className="hero-stagger">Muhammad Muhadis</h1>
             <p className="hero-role hero-stagger">
-              Software Engineer <span aria-hidden="true">·</span> Full-Stack
-              Developer
+              Software Engineer <span aria-hidden="true">·</span> Python &amp;
+              Django <span aria-hidden="true">·</span> Full-Stack Developer
             </p>
             <p className="hero-intro hero-stagger">
               I make useful things for the real world, turning complicated
@@ -119,15 +121,22 @@ export default function Home() {
       <section className="folio-section section-paper">
         <div className="section-topline">
           <div>
-            <p className="mono-label section-label">How I can help</p>
-            <h2>Good software starts with the right question.</h2>
+            <p className="mono-label section-label">Featured services</p>
+            <h2>
+              Let&apos;s make your next idea{" "}
+              <span className="serif-accent">work beautifully.</span>
+            </h2>
+            <p className="services-intro">
+              From custom software and web apps to reliable APIs and management
+              tools, I turn practical ideas into digital products.
+            </p>
           </div>
           <Link to="/services" className="text-link">
             All services <span aria-hidden="true">↗</span>
           </Link>
         </div>
         <div className="services-preview-grid">
-          {SERVICES.map((service) => (
+          {featuredServices.map((service) => (
             <ServiceCard key={service.id} service={service} compact />
           ))}
         </div>
@@ -158,7 +167,8 @@ export default function Home() {
             <p>
               I&apos;m Muhammad, a Software Engineer who likes untangling
               real-world problems and shaping them into maintainable,
-              human-friendly products.
+              human-friendly products. I&apos;m currently in my 5th semester
+              of BS Software Engineering at IUB.
             </p>
             <Link to="/about" className="text-link">
               Get to know me <span aria-hidden="true">↗</span>
@@ -184,6 +194,8 @@ export default function Home() {
         </div>
       </section>
 
+      <TechOraStudioSection />
+
       <section className="folio-section section-paper" style={{ paddingTop: 0 }}>
         <div className="home-lower-grid">
           <div>
@@ -191,16 +203,16 @@ export default function Home() {
             <h2>Learning by building, contributing, and staying curious.</h2>
             <ul className="journey-preview-list">
               <li>
-                <strong>IUB DoIT — CAIPSD:</strong> Chief of Staff, Application
+                <strong>IUB DoIT / CAPSIT:</strong> Chief of Staff, Application
                 Team Member &amp; Council Member
               </li>
               <li>
-                <strong>Syntecxhub:</strong> Python Programming Virtual Training
-                &amp; Internship (Remote)
+                <strong>Campus internships:</strong> Baghdad-ul-Jadeed and
+                Abbasia / Old Campus
               </li>
               <li>
-                <strong>BS Software Engineering:</strong> The Islamia
-                University of Bahawalpur (IUB)
+                <strong>Python programs:</strong> Promoters International and
+                Syntecxhub (remote)
               </li>
             </ul>
             <Link
@@ -208,7 +220,7 @@ export default function Home() {
               className="text-link"
               style={{ marginTop: "1.4rem" }}
             >
-              Follow my journey <span aria-hidden="true">↗</span>
+              View experience &amp; education <span aria-hidden="true">↗</span>
             </Link>
           </div>
           <div className="creative-preview">

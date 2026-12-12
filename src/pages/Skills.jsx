@@ -14,7 +14,7 @@ export default function Skills() {
         eyebrow="Technical Stack"
         title="Technologies &"
         italicAccent="Engineering Skills"
-        description="A focused set of languages, frameworks, databases, and software engineering fundamentals I use to build reliable applications."
+        description="A practical mix of programming, application development, design tools, and emerging technologies I use or am actively learning."
       />
 
       <section className="page-content">

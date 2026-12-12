@@ -15,7 +15,7 @@ export default function Services() {
         eyebrow="Services"
         title="Practical Digital Solutions Built Around"
         italicAccent="Real Business Needs"
-        description="I help businesses and individuals turn ideas into reliable, maintainable software—focusing on clarity, usability, and clean engineering."
+        description="Explore software, web, backend, database, and application development—from complete digital products to focused improvements."
       />
 
       <section className="page-content">

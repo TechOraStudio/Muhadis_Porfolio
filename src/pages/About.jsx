@@ -1,24 +1,23 @@
 import { useEffect } from "react";
+import { Link } from "react-router-dom";
 import PageHeader from "../components/PageHeader";
 import CTASection from "../components/CTASection";
+import TechOraStudioSection from "../components/TechOraStudioSection";
 import portraitImage from "../assets/Muhammad Muhadis.png";
 
-const EDUCATION = [
-  {
-    degree: "BS Software Engineering",
-    institution: "The Islamia University of Bahawalpur (IUB)",
-    type: "Undergraduate Degree",
-  },
-  {
-    degree: "Intermediate (ICS)",
-    institution: "Punjab College Zahir Peer",
-    type: "Higher Secondary",
-  },
-  {
-    degree: "Matriculation (Science)",
-    institution: "Alhayan Science School Zahir Peer",
-    type: "Secondary",
-  },
+const INTERESTS = [
+  "Software Engineering",
+  "Python & Django",
+  "Backend Development",
+  "Full-Stack Applications",
+  "Graphic Design",
+  "AI & Emerging Technologies",
+];
+
+const LEADERSHIP_ROLES = [
+  "Chief of Staff",
+  "Application Team Member",
+  "Council Member",
 ];
 
 export default function About() {
@@ -29,11 +28,12 @@ export default function About() {
   return (
     <>
       <PageHeader
-        eyebrow="A bit about me"
-        title="Engineering software with"
-        italicAccent="clarity & purpose"
-        description="Software Engineer focused on building custom software, business management systems, and modern web applications."
+        eyebrow="About Muhammad"
+        title="Software Engineer"
+        italicAccent="Python & Django · Full-Stack Developer"
+        description="I build practical software, keep learning through real projects, and bring curiosity and collaboration to the work."
       />
+
       <section className="page-content">
         <div className="page-inner about-page-layout">
           <div className="about-page-photo">
@@ -43,52 +43,73 @@ export default function About() {
               <span>Software Engineer</span>
             </p>
           </div>
+
           <div className="about-page-copy">
-            <h2>Make the complex feel clear. Make the useful feel considered.</h2>
+            <p className="mono-label section-label">Introduction</p>
+            <h2>Building useful things with clarity and purpose.</h2>
             <p>
-              I&apos;m Muhammad Muhadis, a Software Engineer passionate about
-              developing practical digital solutions that solve real-world
-              problems.
+              I&apos;m Muhammad Muhadis, a Software Engineering student at The
+              Islamia University of Bahawalpur, currently in my 5th semester.
+              I&apos;m building my career as a Software Engineer through
+              hands-on projects, technical learning, and university
+              responsibilities.
             </p>
             <p>
-              My interests include software development, backend engineering,
-              full-stack applications, and building structured systems that
-              help businesses operate more effectively.
-            </p>
-            <p>
-              I enjoy understanding how applications work behind the scenes,
-              designing clean database schemas and APIs, and continuously
-              improving my technical abilities across Python, Django, React,
-              and Laravel.
+              I&apos;m especially interested in application development,
+              Python, Django and Django REST Framework, Laravel, React, and
+              full-stack engineering. I enjoy exploring how software is
+              structured, building web applications, and finding clear
+              solutions to practical problems.
             </p>
 
+            <div className="about-education-card">
+              <span className="mono-label">Currently studying</span>
+              <strong>BS Software Engineering</strong>
+              <span>The Islamia University of Bahawalpur (IUB)</span>
+              <span className="about-semester">5th Semester</span>
+            </div>
+
             <div className="about-page-subhead">
-              <h3>Organizational involvement</h3>
+              <h3>Areas I&apos;m drawn to</h3>
+              <div className="about-interest-list">
+                {INTERESTS.map((interest) => (
+                  <span key={interest}>{interest}</span>
+                ))}
+              </div>
+            </div>
+
+            <div className="about-mission">
+              <span className="mono-label">Personal mission</span>
               <p>
-                At <strong>IUB DoIT — CAIPSD</strong>, I have served as Chief of
-                Staff, Application Team Member, and Council Member—working on
-                application-related activities, team coordination,
-                administrative responsibilities, and trainee data management.
+                Combine software development, creativity, leadership, and
+                education to build useful digital products and meaningful
+                opportunities for others.
               </p>
             </div>
 
             <div className="about-page-subhead">
-              <h3>Education &amp; academic background</h3>
-              <div className="education-list">
-                {EDUCATION.map((item) => (
-                  <article key={item.degree} className="education-item">
-                    <span>{item.type}</span>
-                    <div>
-                      <h4>{item.degree}</h4>
-                      <p>{item.institution}</p>
-                    </div>
-                  </article>
+              <h3>Learning through responsibility</h3>
+              <p>
+                Through IUB DoIT / CAPSIT, I have taken on distinct
+                application-team, council, and Chief of Staff responsibilities.
+                These experiences have helped me learn about technical
+                collaboration, coordination, and organizational work.
+              </p>
+              <div className="journey-tags">
+                {LEADERSHIP_ROLES.map((role) => (
+                  <span key={role}>{role}</span>
                 ))}
               </div>
+              <Link to="/journey" className="text-link">
+                Explore experience &amp; education{" "}
+                <span aria-hidden="true">↗</span>
+              </Link>
             </div>
           </div>
         </div>
       </section>
+
+      <TechOraStudioSection compact />
       <CTASection />
     </>
   );

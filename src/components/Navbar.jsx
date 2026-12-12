@@ -4,6 +4,7 @@ import { Link, NavLink } from "react-router-dom";
 const NAV_LINKS = [
   { label: "Home", to: "/" },
   { label: "About", to: "/about" },
+  { label: "Experience", to: "/journey" },
   { label: "Work", to: "/projects" },
   { label: "Services", to: "/services" },
   { label: "Contact", to: "/contact" },
@@ -36,7 +37,7 @@ export default function Navbar() {
     <header className={`site-header${scrolled ? " is-scrolled" : ""}`}>
       <nav className="site-nav" aria-label="Primary Navigation">
         <Link to="/" className="site-brand" aria-label="Muhammad Muhadis home">
-          <span className="site-brand-mark">MM</span>
+          <span className="site-brand-mark">MD</span>
           <span className="site-brand-copy">
             <strong>Muhammad Muhadis</strong>
             <span>Software Engineer</span>
