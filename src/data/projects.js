@@ -2,6 +2,7 @@ import taskFlowImage from "../assets/task-flow.png";
 import devLogImage from "../assets/devlog-dashboard-showcase.png";
 import foodNestImage from "../assets/foodnest-showcase.png";
 import interiorityLibertyImage from "../assets/interiority-liberty-showcase.png";
+import techoraStudioImage from "../assets/techora-studio-showcase.png";
 import skyPulseImage from "../assets/skypulse.png";
 import developerPortfolioImage from "../assets/elite-talent-recruiter-hero.png";
 import schoolManagementImage from "../assets/School management.jpeg";
@@ -278,6 +279,7 @@ export const PROJECTS = [
     features: TECHORA_STUDIO.objectives,
     implementationDetails:
       "TechOra Studio is currently an idea in planning. It is not presented as a launched business or an open training program.",
+    image: techoraStudioImage,
     departments: TECHORA_STUDIO.departments,
     roadmap: TECHORA_STUDIO.roadmap,
     live: "",
