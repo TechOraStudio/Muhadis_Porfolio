@@ -8,6 +8,7 @@ import { SKILL_GROUPS } from "../data/skills";
 import ServiceCard from "../components/ServiceCard";
 import ProjectCard from "../components/ProjectCard";
 import CTASection from "../components/CTASection";
+import MDOrb from "../components/MDOrb";
 import TechOraStudioSection from "../components/TechOraStudioSection";
 
 const TECH_HIGHLIGHTS = ["Python", "Django", "React.js", "Laravel", "REST APIs"];
@@ -49,6 +50,7 @@ export default function Home() {
   return (
     <>
       <section className="home-hero" ref={heroRef}>
+        <MDOrb className="md-orb-home" />
         <div className="home-hero-grid">
           <div className="home-hero-copy">
             <h1 className="hero-stagger">Muhammad Muhadis</h1>

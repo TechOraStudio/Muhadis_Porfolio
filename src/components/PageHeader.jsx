@@ -1,3 +1,5 @@
+import MDOrb from "./MDOrb";
+
 export default function PageHeader({
   eyebrow,
   title,
@@ -16,6 +18,7 @@ export default function PageHeader({
         </h1>
         {description && <p>{description}</p>}
       </div>
+      {!image && <MDOrb className="md-orb-page" />}
       {image && (
         <div className="page-heading-artwork">
           <img src={image} alt={imageAlt} />

@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import MDOrb from "./MDOrb";
 
 export default function CTASection({
   title = "Have an idea? Let's turn it into something real.",
@@ -20,6 +21,7 @@ export default function CTASection({
         <Link to={to} className="button-primary">
           {buttonText} <span aria-hidden="true">↗</span>
         </Link>
+        <MDOrb className="md-orb-cta" />
       </div>
     </section>
   );

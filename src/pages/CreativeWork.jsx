@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import PageHeader from "../components/PageHeader";
 import CTASection from "../components/CTASection";
+import MDOrb from "../components/MDOrb";
 
 const CREATIVE_AREAS = [
   {
@@ -42,6 +43,7 @@ export default function CreativeWork() {
         <div className="page-inner creative-grid">
           {CREATIVE_AREAS.map((area, index) => (
             <article key={area.title} className="creative-panel">
+              <MDOrb className="md-orb-creative" />
               <span className="creative-index">0{index + 1}</span>
               <span className="creative-panel-label">Visual practice</span>
               <div>

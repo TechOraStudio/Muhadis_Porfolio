@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import CTASection from "../components/CTASection";
+import MDOrb from "../components/MDOrb";
 import ProjectCard from "../components/ProjectCard";
 import { PROJECTS } from "../data/projects";
 import { SERVICES } from "../data/services";
@@ -44,6 +45,7 @@ export default function ServiceDetails() {
   return (
     <>
       <section className="service-hero">
+        <MDOrb className="md-orb-service" />
         <div className="service-hero-inner">
           <Link to="/services" className="service-back-link">
             ← All services
