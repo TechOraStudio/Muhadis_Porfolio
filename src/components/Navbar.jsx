@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: "Contact", to: "/contact" },
 ];
 
-const RESUME_URL = `${import.meta.env.BASE_URL}Muhammad_Muhadis_Resume.jpg`;
+const RESUME_URL = `${import.meta.env.BASE_URL}Muhammad_Muhadis_Resume.png`;
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
