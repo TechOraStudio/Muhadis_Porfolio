@@ -10,6 +10,8 @@ const NAV_LINKS = [
   { label: "Contact", to: "/contact" },
 ];
 
+const RESUME_URL = `${import.meta.env.BASE_URL}Muhammad_Muhadis_Resume.jpg`;
+
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -56,6 +58,15 @@ export default function Navbar() {
               {link.label}
             </NavLink>
           ))}
+          <a
+            href={RESUME_URL}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Muhammad Muhadis resume in a new tab"
+            onClick={closeMenus}
+          >
+            Resume ↗
+          </a>
         </div>
 
         <button
@@ -99,6 +110,16 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <a
+                href={RESUME_URL}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Open Muhammad Muhadis resume in a new tab"
+              >
+                Resume ↗
+              </a>
+            </li>
           </ul>
         </div>
       )}
