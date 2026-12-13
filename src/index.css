@@ -2427,6 +2427,200 @@ svg {
   line-height: 1.7;
 }
 
+.creative-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1rem;
+}
+
+.creative-category-card {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.creative-category-card:hover,
+.creative-category-card:focus-visible {
+  border-color: var(--lavender);
+  box-shadow: 0 1rem 2.5rem rgb(0 0 0 / 12%);
+  transform: translateY(-3px);
+}
+
+.creative-category-card:focus-visible,
+.creative-gallery-close:focus-visible {
+  outline: 2px solid var(--lavender);
+  outline-offset: 3px;
+}
+
+.creative-category-image {
+  position: relative;
+  display: block;
+  height: 15rem;
+  overflow: hidden;
+  background: var(--surface-elevated);
+}
+
+.creative-category-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.creative-category-card:hover .creative-category-image img {
+  transform: scale(1.04);
+}
+
+.creative-category-count {
+  position: absolute;
+  right: 0.8rem;
+  bottom: 0.8rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid rgb(255 255 255 / 28%);
+  background: rgb(20 18 30 / 78%);
+  color: white;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+}
+
+.creative-category-content {
+  display: flex;
+  min-height: 13rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.2rem;
+}
+
+.creative-category-content .creative-index {
+  position: static;
+  color: var(--lavender);
+}
+
+.creative-category-content .creative-panel-label {
+  margin-top: 0.8rem;
+  color: var(--text-muted);
+}
+
+.creative-category-title {
+  margin-top: 0.7rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+.creative-category-description {
+  margin-top: 0.55rem;
+  color: var(--text-secondary);
+  font-size: 0.76rem;
+  line-height: 1.65;
+}
+
+.creative-category-link {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1rem;
+  color: var(--lavender);
+  font-family: var(--mono);
+  font-size: 0.68rem;
+}
+
+.creative-gallery-overlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgb(13 12 19 / 82%);
+  backdrop-filter: blur(8px);
+}
+
+.creative-gallery-dialog {
+  width: min(100%, 72rem);
+  max-height: min(90vh, 60rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  background: var(--surface-card);
+  color: var(--text-primary);
+}
+
+.creative-gallery-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.creative-gallery-heading .mono-label {
+  color: var(--lavender);
+}
+
+.creative-gallery-heading h2 {
+  margin: 0.5rem 0 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  letter-spacing: -0.06em;
+}
+
+.creative-gallery-heading p:not(.mono-label) {
+  margin: 0.5rem 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.creative-gallery-close {
+  flex: 0 0 auto;
+  padding: 0.5rem 0.7rem;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.creative-gallery-images {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 0.8rem;
+}
+
+.creative-gallery-images figure {
+  min-width: 0;
+  margin: 0;
+  padding: 0.55rem;
+  border: 1px solid var(--border);
+  background: var(--surface-elevated);
+}
+
+.creative-gallery-images img {
+  display: block;
+  width: 100%;
+  height: 15rem;
+  object-fit: contain;
+  background: rgb(0 0 0 / 12%);
+}
+
+.creative-gallery-images figcaption {
+  overflow: hidden;
+  margin-top: 0.5rem;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .creative-index {
   position: absolute;
   z-index: 1;
